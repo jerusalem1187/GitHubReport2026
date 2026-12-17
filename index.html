@@ -1104,7 +1104,7 @@ function cue(s){
     case 'wind':return [best,'天连续贡献','你今年最长的连续记录，从这一天开始。'];
     case 'peak':return [d.n,'次贡献','这是你今年贡献最多的一天。'];
     case 'trail':return [s.value,'天','从 '+days[start].md+' 起，每天都有你的贡献。'];
-    case 'gold':return [d.active,'个活跃日','今年的第 '+fmt(s.value)+' 次贡献，发生在今天。'];
+    case 'gold':return [d.active,'个活跃日','今年的第 '+fmt(s.value)+' 次贡献，发生在这一天。'];
     case 'number':{
       const prev=scenes[scenes.indexOf(s)-1];
       if(prev?.kind==='number')return [s.id-prev.id,'天','从 '+fmt(prev.value)+' 次贡献，到 '+fmt(s.value)+' 次。'];
