@@ -368,13 +368,16 @@ const pulses=[];
 const dialog=document.querySelector('dialog');
 $('handle').textContent=D.demo?'示例数据':'@'+D.login;
 document.title+=' · '+$('handle').textContent;
-$('date').textContent=(D.demo?'示例截至 ':'截至 ')+D.asOf.replaceAll('-','.');
+const cached=!D.demo&&new URLSearchParams(location.search).get('cached')==='1';
+$('date').textContent=D.demo?'示例截至 '+D.asOf.replaceAll('-','.'):
+  (cached?'上次快照 ':'更新于 ')+stamp;
+$('date').title=D.demo?'模拟贡献日历':(cached?'更新失败，显示上次成功保存的数据。':'')+'北京时间 '+stamp;
 $('overview').textContent='滑动山野，拨动字符';
 $('notes').innerHTML='<h3>一笔贡献，一个字符</h3><p>山野由 '+fmt(total)+' 个字符组成，每个字符对应一次 GitHub 贡献。它们从左到右按日期排列，越活跃的日子占据的范围越宽。天空、日月和山势是装饰，不参与计数。</p>'+
   '<h3>探索这一年</h3><p>点击月份，高亮当月的字符。拖动时间线选择某一天，当天的字符会环绕太阳或月亮。方向键可切换日期，按 Esc 返回全年。年度回放会选取你的贡献里程碑，结束时停在年度海报。按空格暂停或继续，按 1 切到白昼「宣纸朱砂」，按 2 切到夜晚「暮蓝杏月」。</p>'+
   '<h3>统计口径</h3><p id="source"></p>';
 $('source').textContent=D.demo?'当前展示的是 2026 年模拟数据。按仓库 README 中的步骤，可以在本地生成你的报告。':
-  '@'+D.login+' 的 GitHub 贡献日历，包含当前账号可见的每日贡献汇总，可能包含私有贡献。生成于 '+stamp+'（北京时间）。';
+  (cached?'更新失败，当前显示上次快照。':'')+'@'+D.login+' 的 GitHub 贡献日历，包含当前账号可见的每日贡献汇总，可能包含私有贡献。统计至 '+D.asOf+'，更新于 '+stamp+'（北京时间）。';
 
 // A reversible timeline from moonlight (0) through dawn to daylight (1).
 const night={
