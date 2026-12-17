@@ -203,6 +203,66 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
 @media(min-width:701px) and (max-height:610px){#hero{top:15%}.measure{margin:.04em 0 .08em}#facts{font-size:12px}}
 @media(max-height:520px) and (min-width:701px){main{min-height:400px}:root{--bottom:82px}header{top:8px}footer{bottom:6px}#hero{top:14%}.measure{margin:0;font-size:14vh}#months button{height:20px;margin:0}#play{height:2.65em}}
 
+
+/* A quiet frame around the film. The calendar comes back on exit. */
+#poster,#clock{display:none}
+.movie{--bottom:clamp(64px,10.6svh,126px)}
+.movie #timeline,.movie footer,.movie #overview{display:none}
+.movie #controls{height:var(--bottom);bottom:0;gap:3vw}
+.movie .transport{height:auto}
+.movie #hero{top:17%;height:auto}
+.movie .account{color:var(--accent);letter-spacing:.07em}
+.movie .account span:first-child{color:inherit}
+.movie #facts{font-size:clamp(14px,1.25vw,22px);gap:5px;color:var(--ink);line-height:1.65;font-weight:400}
+.movie #facts span{white-space:normal}
+.movie #facts{max-width:42vw}
+.movie #facts #subtitle{display:inline}
+#posterUser{max-width:85vw;overflow-wrap:anywhere}
+@media(max-width:700px),(max-aspect-ratio:4/5){.movie #facts{max-width:89vw}}
+#caret{width:.58em;height:1.06em;background:var(--accent)}
+.movie .measure{font-size:min(8.85vw,14.3vh);margin:.09em 0 .17em}
+.movie #play{background:none;color:var(--ink);border:1px solid var(--line);height:2.8em;min-width:8em;font-size:13px}
+.movie #play svg{color:var(--accent)}
+.movie #clock{display:flex;align-items:center;flex:1;gap:2vw;color:var(--muted);font:500 clamp(11px,.9vw,16px) var(--mono)}
+#sceneNo{color:var(--accent)}
+#reel{display:flex;gap:5px;flex:1}
+#reel i{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+#reel b{display:block;height:100%;background:var(--accent);transform-origin:left}
+.movie #poster{display:flex;position:absolute;inset:0 0 var(--bottom);pointer-events:none;align-items:center;justify-content:center;text-align:center;opacity:0}
+#poster>div{position:absolute}
+#posterLine{top:15.6%;font:500 clamp(13px,1.2vw,24px) var(--mono);display:flex;align-items:center;gap:1.5em;letter-spacing:.02em}
+#posterUser{color:var(--ink)}
+#posterDate{color:var(--muted);font-size:.85em}
+#scores{top:67%;display:grid;grid-template-columns:repeat(4,1fr);width:min(70vw,114vh);gap:1.2em}
+#scores div{display:grid;gap:.4em;position:relative}
+#scores div+div:before{content:"";position:absolute;left:-.6em;top:21%;height:62%;width:1px;background:var(--line)}
+#scores b{font:550 min(3.3vw,5.9vh)/1.1 Space,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+#scores span{font-size:clamp(11px,1vw,19px);color:var(--muted);letter-spacing:.06em}
+#signoff{top:87%;font:500 clamp(13px,1.05vw,19px) var(--mono);color:var(--accent)}
+.movie.finished #clock{display:none}
+.finished #controls{justify-content:center}
+.finished #play{border-color:transparent;color:var(--muted)}
+.finished #play:hover{color:var(--ink)}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+  .movie{--bottom:clamp(72px,11svh,100px)}
+  .movie #controls{flex-direction:row;align-items:center;gap:16px}
+  .movie #hero{top:13.4%}
+  .movie #facts{font-size:clamp(12px,3.5vw,17px)}
+  .movie .measure{font-size:min(16vw,9.1svh);margin:.15em 0 .18em}
+  .movie #play{font-size:12px;min-width:7.5em}
+  .movie #clock{display:grid;grid-template-columns:auto auto;gap:8px;font-size:10px}
+  #reel{grid-column:1/-1;grid-row:2;gap:3px}
+  #timer{text-align:right}
+  #posterLine{top:15%;flex-direction:column;gap:.6em}
+  #scores{width:74vw;top:55%;grid-template-columns:1fr 1fr;row-gap:3.4svh}
+  #scores b{font-size:min(8.4vw,4.4svh)}
+  #scores div:nth-child(3):before{display:none}
+  #signoff{top:88%}
+}
+@media(max-height:560px) and (min-width:701px){
+  .movie #hero{top:16%}.movie #facts{font-size:12px}
+  #posterLine{top:17%;font-size:11px}#signoff{top:90%;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -239,11 +299,17 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
     <div class="measure"><h2 id="count"></h2><span id="label"></span></div>
     <div id="facts"></div>
   </section>
+  <section id="poster" aria-label="年度海报" aria-hidden="true">
+    <div id="posterLine"><span id="posterUser"></span><span id="posterDate"></span></div>
+    <div id="scores"></div>
+    <div id="signoff">&gt; See you in 2027<span aria-hidden="true">_</span></div>
+  </section>
   <section id="controls" aria-label="年度回放与贡献时间线">
     <div class="transport">
       <button id="play"><svg><use href="#i-play"/></svg>年度回放</button>
       <span id="overview"></span>
     </div>
+    <div id="clock" aria-hidden="true"><span id="sceneNo"></span><div id="reel"></div><span id="timer"></span></div>
     <div id="timeline">
       <div id="track" role="slider" tabindex="0" aria-label="每日贡献，方向键选择一天，Esc 返回全年">
         <canvas id="bars" aria-hidden="true"></canvas>
@@ -284,7 +350,7 @@ const days=D.cal.map((n,i)=>{
   month.days.push(i);month.total+=n;month.active+=Number(n>0);month.peak=max(month.peak,n);
   return {i,n,d,m,total,run,active,md:(m+1)+' 月 '+d+' 日',date:pad(m+1)+'.'+pad(d)};
 });
-const last=days.length-1,tenK=days.findIndex(d=>d.total>=10000);
+const last=days.length-1;
 const stamp=D.demo?'':new Date(Date.parse(D.fetchedAt)+28800000).toISOString().slice(0,16).replace('T',' ').replaceAll('-','.');
 const canvas=$('art'),ctx=canvas.getContext('2d',{alpha:false});
 const state={motion:!reduced.matches,scope:'year',id:-1,playing:false,t:0,elapsed:0,day:-1,finale:false};
@@ -305,7 +371,7 @@ document.title+=' · '+$('handle').textContent;
 $('date').textContent=(D.demo?'示例截至 ':'截至 ')+D.asOf.replaceAll('-','.');
 $('overview').textContent='滑动山野，拨动字符';
 $('notes').innerHTML='<h3>一笔贡献，一个字符</h3><p>山野由 '+fmt(total)+' 个字符组成，每个字符对应一次 GitHub 贡献。它们从左到右按日期排列，越活跃的日子占据的范围越宽。天空、日月和山势是装饰，不参与计数。</p>'+
-  '<h3>探索这一年</h3><p>点击月份，高亮当月的字符。拖动时间线选择某一天，当天的字符会环绕太阳或月亮。方向键可切换日期，按 Esc 返回全年。按空格暂停或继续，按 1 切到白昼「宣纸朱砂」，按 2 切到夜晚「暮蓝杏月」。</p>'+
+  '<h3>探索这一年</h3><p>点击月份，高亮当月的字符。拖动时间线选择某一天，当天的字符会环绕太阳或月亮。方向键可切换日期，按 Esc 返回全年。年度回放会选取你的贡献里程碑，结束时停在年度海报。按空格暂停或继续，按 1 切到白昼「宣纸朱砂」，按 2 切到夜晚「暮蓝杏月」。</p>'+
   '<h3>统计口径</h3><p id="source"></p>';
 $('source').textContent=D.demo?'当前展示的是 2026 年模拟数据。按仓库 README 中的步骤，可以在本地生成你的报告。':
   '@'+D.login+' 的 GitHub 贡献日历，包含当前账号可见的每日贡献汇总，可能包含私有贡献。生成于 '+stamp+'（北京时间）。';
@@ -365,11 +431,12 @@ function paintTheme(){
   for(const prop of ['bg','ink','muted','line','accent'])root.style.setProperty('--'+prop,color[prop]);
   root.style.setProperty('--daylight',smooth(phase));
   root.style.colorScheme=phase>.49?'light':'dark';
-  if(W){paintSky();tintType();drawBars()}
+  if(W){paintSky();tintType();if(!film.scene)drawBars()}
   root.toggleAttribute('data-transitioning',phase!==goal);
   dirty=true;
 }
 function chooseTheme(name,immediate=false){
+  if(film.scene&&!immediate)film.manual=true;
   goal=Number(name==='day');
   root.dataset.theme=name;
   for(const btn of themeButtons)btn.setAttribute('aria-pressed',String(btn.dataset.theme===name));
@@ -543,19 +610,25 @@ function terrain(){
       const q=(j+.25+random()*.34)/n;
       const shade=random(),w=random(),k=random();
       const height=mix(top,bottom,q);
-      const size=dx*(1.81+.31*q+.2*w);
+      const size=min(44,dx*(1.81+.31*q+.2*w));
       points.push({u,q,z,l,shade,w,k,height,size,x:u*W+(random()-.5)*dx*.28,
         grit:sin(u*105+q*4+z*35)*.17+.11*cos(u*206-q*6)+.08*sin(u*840+q*7),
         fade:1-smooth((height-.827)/.172),vx:0,vy:0,lit:1});
     }
   }
   const order=points.slice().sort((a,b)=>a.x-b.x);
+  // Keep the interactive calendar ordered by date. In the film scatter each
+  // day's characters across the whole field, keeping a stable seed on resize.
+  lettering(order);
+  if(film.scene)for(let i=order.length-1;i>0;i--){
+    const j=floor(random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
   let cursor=0;
   for(const day of days)for(let n=0;n<day.n;n++){
     const p=order[cursor++];
-    p.day=day.i;p.month=day.m;p.halo=0;p.index=n;p.activity=sqrt(day.n/days[peak].n);
+    p.seq=cursor-1;p.day=day.i;p.month=day.m;p.halo=0;p.index=n;p.activity=sqrt(day.n/days[peak].n);
   }
-  lettering(order);
   land=columns;marks=points;
 }
 // Number contours are filled with the same marks in left-to-right order.
@@ -570,8 +643,8 @@ function lettering(order){
     for(let a=0;a<row.length;a++)if(row[a]==='1')boxes.push([i*8+a,j]);
   }));
   const cells=[],nx=Math.ceil(sqrt(1.6*total/boxes.length)),ny=Math.ceil(total/boxes.length/nx);
-  const step=min(W*.85/31,H*(portrait?.38:.389)/10,(H*.938-safeY)/10);
-  const offset=max(H*(portrait?.626:.723),safeY+step*5);
+  const step=min(W*(portrait?.86:.70)/31,H*(portrait?.218:.36)/10);
+  const offset=H*(portrait?.375:.413);
   for(const [x,y] of boxes){
     for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
       cells.push({x:W*.5+(x+(i+.5)/nx-15.5)*step,y:offset+(y+(j+.5)/ny-5)*step});
@@ -610,24 +683,146 @@ function updateScene(){
   R=min(window.devicePixelRatio||1,2,Math.sqrt(5000000/(W*H)));
   canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);
   ctx.setTransform(R,0,0,R,0,0);
-  safeY=$('facts').getBoundingClientRect().bottom-$('wrap').getBoundingClientRect().top+min(24,H*.04);
+  safeY=film.scene?H*(portrait?.335:.46):$('facts').getBoundingClientRect().bottom-$('wrap').getBoundingClientRect().top+min(24,H*.04);
   terrain();setupSky();typeAtlas();
   if(!state.motion)for(const p of marks)p.lit=selected(p);
-  dirty=true;drawBars();
+  if(film.mask)film.mask=numberMask(film.scene.value);
+  dirty=true;if(!film.scene)drawBars();
 }
 function selected(p){
-  if(state.playing)return p.day<=state.day?1:.19;
+  if(film.scene)return 1;
   if(state.scope==='year')return 1;
   const match=state.scope==='month'?p.month===state.id:p.day===state.id;
   return match?1.38:.25;
 }
+// Sample the ink of a large number. Each occupied location is assigned to
+// one contribution that has already happened at this point in the story.
+function numberMask(value){
+  const label=fmt(value),c=surface(720,160),g=c.getContext('2d');
+  g.font='700 150px Space,monospace';g.textBaseline='alphabetic';
+  const m=g.measureText(label);
+  const w=Math.ceil(m.width),h=Math.ceil(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);
+  g.fillText(label,0,m.actualBoundingBoxAscent);
+  const pixels=g.getImageData(0,0,w,h).data;
+  const cells=[],count=min(2400,value);
+  for(let x=0;x<w;x++)for(let y=0;y<h;y++){
+    if(pixels[4*(x+y*w)+3]>128)cells.push([x-w*.5,y-h*.5]);
+  }
+  const scale=min(W*(portrait?.8:.44)/w,H*(portrait?.195:.248)/h);
+  const size=clamp(sqrt(cells.length/count)*scale*2.1,portrait?3:4,portrait?16:29);
+  return Array.from({length:count},(_,i)=>{
+    const [x,y]=cells[floor((i+.5)*cells.length/count)];
+    return {x:W*(portrait?.5:.71)+x*scale,y:H*(portrait?.507:.292)+y*scale,size};
+  });
+}
+function movieEffect(){
+  const s=film.scene;
+  if(!s)return null;
+  const {kind,value,duration}=s,t=film.age,u=t/duration;
+  const rise=smooth(t/.75),fall=smooth((duration-t)/.7);
+  const fold=kind==='end'?smooth(t/1.7):0;
+  const form=film.mask?rise*fall:0;
+  const n=days[s.id].total,prev=days[scenes[scenes.indexOf(s)-1]?.id]?.total||0;
+  const active=kind==='end'?total:mix(prev,n,smooth(u*1.65));
+  const wave=kind==='wind'||kind==='trail'||kind==='gold'?u*1.55-.25:-1;
+  return {kind,value,t,u,duration,rise,fall,fold,form,n,active,wave};
+}
+// Atmospheric light is painted under the data. Fine ASCII strokes follow
+// the same travelling wave as the translucent curtains above the ridges.
+function atmosphere(e){
+  if(!e)return;
+  const {kind,fall,rise,fold,u}=e,t=state.t;
+  ctx.save();
+  const clouds=kind==='number'||kind==='rain';
+  if(clouds){
+    ctx.fillStyle=phase>.5?'#fff9df':'#b7cffa';
+    for(let i=0;i<100;i++){
+      const x=((i*.61803399+t*.013)%1),y=(portrait?.6:.37)+.04*sin(x*12+t*.6)+.05*sin(i*48);
+      ctx.globalAlpha=rise*fall*(.05+.13*(i%6)/5)*frameClearance(x*W,y*H);
+      ctx.fillRect(W*x,H*y,W*.055*(1+sin(i*.16)),.8);
+    }
+  }
+  if(kind==='end'&&total<950){
+    // Keep the year legible when the calendar supplies very few characters.
+    const cell=min(W*(portrait?.86:.70)/31,H*(portrait?.218:.36)/10);
+    ctx.fillStyle=color.ink;ctx.globalAlpha=fold*.16;
+    [...String(D.year)].forEach((digit,i)=>numerals[digit].forEach((row,j)=>{
+      for(let k=0;k<row.length;k++)if(row[k]==='1'){
+        ctx.fillRect(.5*W+(8*i+k-15.5)*cell,H*(portrait?.375:.413)+(j-5)*cell,cell*.94,cell*.94);
+      }
+    }));
+  }
+  const polar=kind==='trail'||kind==='peak';
+  if(polar||kind==='end'){
+    const strength=kind==='end'?fold*.34:rise*fall*(kind==='peak'?.84:1.4);
+    const teal=phase>.48?'#136b70':'#5dffd5',blue=phase>.48?'#825277':'#8597ff';
+    const stride=max(5,W/230),h=H*(portrait?.16:.23);
+    ctx.font='500 '+max(8,stride*1.4)+'px Plex,monospace';
+    for(let j=0;j<2;j++){
+      ctx.fillStyle=j?blue:teal;
+      for(let i=0;i*stride<W;i++){
+        const x=i*stride/W,q=x*9+t*.75+j*2.4;
+        const base=H*((portrait?.636:.39)+.045*sin(q)+.034*cos(1.8*q+t*.55)-.038*j);
+        const light=strength*(portrait?1:smooth((x-.27)/.28))*(.68+.32*sin(x*21+t));
+        const lift=h*(.55+.34*sin(q+1)+.16*cos(x*70+t)+.07*sin(x*91));
+        for(let a=0;a<12;a++){
+          const z=a/12,px=x*W+z*lift*.45,py=base-lift*z;
+          ctx.globalAlpha=light*(1-z)*.12;
+          ctx.fillRect(px,py,stride+.5,lift/12+1);
+          if((i+a)%3===0){
+            ctx.globalAlpha=light*(1-z)*.61;
+            ctx.fillText(['~','/','|'][(i+floor(z*5))%3],px,py);
+          }
+        }
+      }
+    }
+  }
+  if(kind==='end'||kind==='first'){
+    const k=kind==='first'?1-.65*u:fold;
+    ctx.fillStyle=color.ink;
+    for(const [px,py,sz,a] of stars){
+      ctx.globalAlpha=k*a*(.46+.33*sin(px+t))*(kind==='end'?.55:1);
+      ctx.fillRect(px,py,sz,sz);
+    }
+  }
+  ctx.restore();
+}
+// Trails are sampled along the approach to each mark's resting point.
+function frameClearance(x,y){
+  const header=smooth((y/H-.106)/.047);
+  const side=portrait?0:smooth((x/W-.34)/.085);
+  return header*max(side,smooth((y/H-(portrait?.365:.50))/.085));
+}
+function meteor(p,x,y,age){
+  const width=W*(.15+.27*p.w);
+  const height=H*(.24+.54*p.k);
+  const sx=(1-age)*width,sy=-height*(1-age**1.5);
+  const alpha=smooth(age/.13)*smooth((1-age)/.24);
+  if(alpha>.01&&p.w>.19){
+    const len=6+floor(p.k*10),step=.011+p.shade*.008;
+    ctx.fillStyle=p.k>.53?color.hot:color.ink;
+    for(let k=1;k<len;k++){
+      const q=max(0,age-step*k);
+      const tx=x+(1-q)*width,ty=y-(1-q**1.5)*height;
+      ctx.globalAlpha=alpha*.8*(1-k/len)**2*frameClearance(tx,ty);
+      ctx.fillRect(tx,ty,2.4,1.3);
+    }
+  }
+  return [x+sx,y+sy,alpha];
+}
+
 function drawField(dt){
   const t=state.t,move=state.motion;
-  const fold=state.finale?1:state.playing?smooth((state.elapsed-15)/4):0;
+  const effect=movieEffect(),fold=effect?.fold||0;
+  const first=effect?.kind==='first',number=effect?.form||0;
   const skew=move?1-exp(-dt*11):1;
   ctx.globalAlpha=1;ctx.fillStyle=color.bg;ctx.fillRect(0,0,W,H);
-  if(fold<1){ctx.globalAlpha=1-fold;ctx.drawImage(sky,0,0,W,H)}
   if(fold<1){
+    ctx.globalAlpha=first?.03+.97*effect.u**3:(1-fold)*(1-number*.91);
+    ctx.drawImage(sky,0,0,W,H);
+  }
+  atmosphere(effect);
+  if(!effect){
     // Short moving streaks are also confined to the sky plate.
     const f=((t+1.3)%10)/2.6;
     if(f<1){
@@ -642,9 +837,9 @@ function drawField(dt){
   const range=min(W,H)*.153;
   mouse.strength=mix(mouse.strength,Number(mouse.over&&move),skew);
   const breeze=move&&mouse.strength>.01;
-  const zoom=state.playing?1+.19*(1-smooth(state.elapsed/16)):1;
+  const zoom=effect?1+.17*(1-smooth(state.elapsed/min(15,endScene.at))):1;
   const closeup=state.scope==='day'||(state.scope==='month'&&months[state.id].total<20);
-  const origin=state.playing?days[state.day].total/total:.5;
+  const origin=.5;
   const amp=portrait?.56:1;
   for(let k=0;k<land.length;k++){
     const {u,z,l,from,to}=land[k];
@@ -687,9 +882,7 @@ function drawField(dt){
       // For a day (or a very small month), separate the actual marks from
       // the slopes and arrange them as one or more moving rings.
       const lifted=closeup&&(state.scope==='day'?p.day===state.id:p.month===state.id);
-      const opening=state.playing&&state.elapsed<2.5&&p.day<=state.day;
-      const peakHold=state.playing&&state.day===peak&&p.day===peak;
-      const rise=lifted||opening||peakHold;
+      const rise=lifted;
       if(rise||p.halo>.001){
         p.halo=mix(p.halo,Number(rise),move?1-exp(-dt*6):1);
         const j=p.index,n=days[p.day].n;
@@ -702,6 +895,63 @@ function drawField(dt){
         brightness=mix(brightness,.93,p.halo);
         if(p.halo>.45)ch=n<12?5:w<.42?4:w<.7?6:5;
       }else p.halo=0;
+      let accent=-1,opacity=1,emphasis=0;
+      if(effect){
+        const {kind,t:age,u,rise,fall,active,n,form,wave}=effect;
+        const arrived=clamp((active-p.seq)/max(1,n*.035));
+        const ambient=kind==='first'?0:kind==='rain'?.21*rise:.21+.15*phase;
+        opacity=mix(ambient,1,arrived);
+        if(kind==='first'){
+          if(p.day!==state.day)continue;
+          const show=smooth((age-.14-(p.index/n)*1.25)/.5);
+          const angle=p.index*2.4+t*.26;
+          const radius=n===1?0:moon.r*(.16+.96*sqrt((p.index+.4)/n));
+          const flight=smooth((age-2.18)/.82);
+          x=mix(moon.x+radius*cos(angle),x,flight);
+          y=mix(moon.y+radius*sin(angle),y,flight);
+          size=mix(clamp(moon.r*1.05/sqrt(n),9,68)*show,size,flight);
+          opacity=show;brightness=1;ch=p.index%2?4:5;accent=5;emphasis=1;
+        }else if(kind==='rain'&&p.seq<n){
+          const drop=clamp((age-.98*w-.22*p.k)/(1.13+.5*shade));
+          x+=sin(p.k*21+drop*5)*W*.036*(1-drop);
+          y=mix(H*(.04+.28*p.k),y,drop*drop);
+          opacity=smooth(drop/.17);brightness=mix(1,brightness,drop**5);
+          size*=1.88-.68*drop;emphasis=1-drop;ch=drop<1?4:ch;
+          if(drop<1)accent=5;
+        }else if(kind==='peak'&&p.day===state.day){
+          const ageInFlight=clamp((age-2.32*w)/(.79+.77*shade));
+          const [mx,my,light]=meteor(p,x,y,ageInFlight);
+          x=mx;y=my;opacity=smooth(ageInFlight/.1);size*=1+.71*light;
+          ch=p.w>.32?5:4;accent=5;brightness=1;emphasis=1;
+        }else if(kind==='trail'&&p.day>=start&&p.day<=state.day&&p.index===0){
+          const j=p.day-start,progress=j/max(1,effect.value-1);
+          const pull=smooth((age-.99*progress)/.57)*fall;
+          const arc=-PI*.95+progress*PI*.93;
+          x=mix(x,W*(portrait?.51:.687)+cos(arc)*W*(portrait?.446:.28),pull);
+          y=mix(y,H*(portrait?.652:.424)+sin(arc)*H*(portrait?.27:.28),pull);
+          ch=j%5?4:5;accent=j%5?7:5;emphasis=pull;
+          size=mix(size,min(W*(portrait?.024:.014),21)*(j%5?.65:1.24),pull);
+          opacity=brightness=1;
+        }
+        if(wave>-.9){
+          const pulse=max(0,1-abs(p.u-wave+.075*sin(q*4+z*2+u*8))/.178)**2;
+          const power=pulse*(kind==='gold'?1.5:1);
+          brightness+=power;size*=1+.39*pulse;
+          y-=power*H*(.019+.039*z);
+          if(power>.18){opacity=max(opacity,pulse);accent=kind==='gold'?6:5}
+        }
+        if(form>0&&p.seq<film.mask.length){
+          const pos=film.mask[p.seq],k=smooth((form-.2*p.k)/.8);
+          x=mix(x,pos.x,k)+sin(7*p.w+u*4)*k*(1-k)*H*.27;
+          y=mix(y,pos.y,k)-k*(1-k)*H*(.15+.42*shade);
+          size=mix(size,pos.size,k);
+          if(k>.41){accent=w>.76?6:7;ch=w>.35?18:5}
+          emphasis=k;
+          opacity=mix(opacity,1,k);brightness=mix(brightness,.83+.17*w,k);
+        }
+        if(fold>0){opacity=mix(opacity,1,fold);emphasis=fold}
+        if(kind!=='end')opacity*=frameClearance(x,y);
+      }
       let forceX=0,forceY=0;
       if(breeze){
         const dx=x-mouse.x,dy=y-mouse.y,d=(dx*dx+dy*dy)/(range*range);
@@ -723,11 +973,11 @@ function drawField(dt){
       p.lit=mix(p.lit,selected(p),skew);
       const f=mix(p.fade,1,max(fold,p.halo));
       const clearance=max(smooth((x/W-(portrait?.73:.32))/.16),smooth((y-safeY+20)/21));
-      const flash=state.playing&&p.day===state.day&&fold===0;
-      if(flash&&p.halo<.01){brightness=max(.85,brightness);size*=1.14;ch=18}
-      else if(p.lit>1.2){brightness=max(.36,brightness);size*=1.04}
-      ctx.globalAlpha=clamp(brightness*f*p.lit*clearance);
-      const tint=p.halo>.35||flash?5:fold>.5?(p.w>.83?6:7):brightness>.61&&p.w>.84&&u>.47&&q<.35?5:l;
+      if(p.lit>1.2){brightness=max(.36,brightness);size*=1.04}
+      const alpha=clamp(brightness*mix(f*clearance,1,emphasis)*p.lit*opacity);
+      if(alpha<.005||size<=0)continue;
+      ctx.globalAlpha=alpha;
+      const tint=accent>=0?accent:p.halo>.35?5:fold>.5?(p.w>.83?6:7):brightness>.61&&p.w>.84&&u>.47&&q<.35?5:l;
       ctx.drawImage(atlas,ch*48,tint*48,48,48,x+p.vx-size*.5,y+p.vy-size*.5,size,size);
     }
   }
@@ -778,25 +1028,17 @@ const fact=(a,n,u)=>'<span>'+a+'<strong>'+fmt(n)+'</strong>'+u+'</span>';
 const pair=(a,b)=>a+'<i></i>'+b;
 const yearly=()=>pair(fact('活跃',active,'天'),fact('最长连续贡献',best,'天'));
 function describe(){
-  const {scope,id,playing,day,finale}=state;
-  if(playing){
-    const d=days[day];
-    const banner=day===last?fact('最长连续贡献',best,'天'):day===peak?fact('单日峰值',d.n,'次'):
-      day===tenK?'累计贡献达到一万次':
-      d.run>=2?fact('连续贡献',d.run,'天'):fact('活跃',d.active,'天');
-    details(d.total,'累计贡献',pair('<span>'+d.md+'</span>',banner));
-  }else if(scope==='month'){
+  const {scope,id}=state;
+  if(scope==='month'){
     const m=months[id];
     details(m.total,(id+1)+' 月贡献',pair(fact('活跃',m.active,'天'),fact('单日峰值',m.peak,'次')));
   }else if(scope==='day'){
     const d=days[id];
     details(d.n,d.md+'贡献',pair(fact('连续贡献',d.run,'天'),fact('年内累计',d.total,'次')));
   }else details(total,'年度贡献',yearly());
-  for(const item of nav.children)item.setAttribute('aria-pressed',!playing&&scope==='month'&&id===+item.dataset.m);
+  for(const item of nav.children)item.setAttribute('aria-pressed',scope==='month'&&id===+item.dataset.m);
   $('play').disabled=!total&&scope==='year';
-  if(playing&&$('play').textContent==='退出回放'){drawBars();dirty=true;return}
-  if(playing)$('play').innerHTML=icon('stop')+'退出回放';
-  else if(scope!=='year'||finale)$('play').innerHTML=icon('back')+'返回全年';
+  if(scope!=='year')$('play').innerHTML=icon('back')+'返回全年';
   else $('play').innerHTML=total?icon('play')+'年度回放':'暂无贡献';
   drawBars();dirty=true;
 }
@@ -809,43 +1051,164 @@ let restoreMotion=null;
 function leave(){
   if(restoreMotion!==null){setMotion(restoreMotion);restoreMotion=null}
   state.playing=false;state.finale=false;state.elapsed=0;state.day=-1;
+  if(film.scene)closeFilm();
 }
 function show(scope='year',id=-1){
   leave();state.scope=scope;state.id=id;hover=-1;describe();
 }
-// Each calendar has its own chronology. Drop missing or coincident milestones.
-const stops=[...new Set([days.findIndex(d=>d.n>0),start,peak,tenK,last])]
-  .filter(i=>i>=0).sort((a,b)=>a-b);
-const moments=[];
-for(const [index,id] of stops.entries()){
-  const at=14.8*index/max(1,stops.length-1);
-  moments.push([at,id],[at+(id===peak?2:1.1),id]);
-}
-function dayAt(t){
-  for(let i=1;i<moments.length;i++){
-    const [end,to]=moments[i], [begin,from]=moments[i-1];
-    if(t<end)return floor(mix(from,to,(t-begin)/(end-begin)));
+// Choose a few round-number crossings, keeping the real order of events.
+// Two thresholds can fall on the same day. Give priority to personal records.
+function storyboard(){
+  if(!total)return [];
+  const first=days.findIndex(d=>d.n),events=new Map();
+  function add(id,kind,value){
+    if(id>=0&&!events.has(id))events.set(id,{id,kind,value});
   }
-  return last;
+  add(first,'first',days[first].n);
+  add(peak,'peak',days[peak].n);
+  if(best>=2){
+    add(start,'wind',best);
+    const span=[100,30,7].find(v=>best>=v)||best;
+    add(start+span-1,'trail',span);
+  }
+  const numbers=[];
+  for(let step=1;step<=total;step*=10)numbers.push(step,step*5);
+  const crossings=[];
+  for(const n of numbers.reverse()){
+    if(n<5||n>total)continue;
+    const id=days.findIndex(d=>d.total>=n);
+    if(!events.has(id)&&!crossings.some(row=>row.id===id))crossings.unshift({id,n});
+    if(crossings.length===4)break;
+  }
+  crossings.forEach(({id,n},i)=>{
+    const kind=i===0&&crossings.length>=3?'rain':i===crossings.length-1?'gold':'number';
+    add(id,kind,n);
+  });
+  const list=[...events.values()].sort((a,b)=>a.id-b.id);
+  list.push({id:last,kind:'end',value:total});
+  let at=0;
+  for(const s of list){
+    s.at=at;
+    s.duration=['peak','gold','end'].includes(s.kind)?4:3;
+    at+=s.duration;
+  }
+  return list;
+}
+const scenes=storyboard(),endScene=scenes.at(-1),runtime=endScene?endScene.at+endScene.duration:0;
+const film={scene:null,manual:false,original:'night',age:0,mask:null};
+function cue(s){
+  const d=days[s.id],first=days[scenes[0].id];
+  switch(s.kind){
+    case 'first':return [d.n,'次贡献','这是你今年第一次在 GitHub 留下记录。'];
+    case 'rain':return [d.total,'次贡献','从 '+first.md+' 到今天，活跃了 '+d.active+' 天。'];
+    case 'wind':return [best,'天连续贡献','你今年最长的连续记录，从这一天开始。'];
+    case 'peak':return [d.n,'次贡献','这是你今年贡献最多的一天。'];
+    case 'trail':return [s.value,'天','从 '+days[start].md+' 起，每天都有你的贡献。'];
+    case 'gold':return [d.active,'个活跃日','今年的第 '+fmt(s.value)+' 次贡献，发生在今天。'];
+    case 'number':{
+      const prev=scenes[scenes.indexOf(s)-1];
+      if(prev?.kind==='number')return [s.id-prev.id,'天','从 '+fmt(prev.value)+' 次贡献，到 '+fmt(s.value)+' 次。'];
+      return [d.active,'个活跃日','你在今天累计完成了 '+fmt(s.value)+' 次贡献。'];
+    }
+  }
+}
+function setupPoster(){
+  $('posterUser').textContent=D.demo?'示例数据':'@'+D.login;
+  $('posterDate').textContent=D.year+'.01.01 — '+D.asOf.replaceAll('-','.');
+  const stats=[[total,'年度贡献'],[active,'活跃天数'],[best,'最长连续天数'],[days[peak].n,'单日峰值']];
+  $('scores').innerHTML=stats.map(([n,l])=>'<div><b>'+fmt(n)+'</b><span>'+l+'</span></div>').join('');
+  $('reel').innerHTML=scenes.map(s=>'<i style="flex:'+s.duration+'"><b></b></i>').join('');
+}
+function setScene(s){
+  film.scene=s;state.day=s.id;
+  $('wrap').dataset.scene=s.kind;
+  if(s.kind!=='end'){
+    const [n,unit,line]=cue(s);
+    $('handle').textContent=D.year+'.'+days[s.id].date;
+    details(n,unit,'<span id="subtitle"></span><b id="caret" aria-hidden="true"></b>');
+    film.line=line;
+    const i=scenes.indexOf(s);
+    $('sceneNo').textContent=pad(i+1)+' / '+pad(scenes.length);
+  }
+  film.mask=s.kind==='number'||s.kind==='gold'?numberMask(s.value):null;
+}
+function filmLight(t){
+  // The first sunrise and the return to night follow the playback clock.
+  // An explicit theme choice overrides the light track for the rest of the film.
+  if(film.manual)return;
+  const span=endScene.at;
+  const progress=t/span;
+  const rise=smooth((progress-.277)/.136);
+  const dusk=.78*smooth((progress-.525)/.122)+.22*smooth((progress-.835)/.092);
+  const light=rise*(1-dusk);
+  if(light===phase&&goal===phase)return;
+  phase=goal=light;
+  const name=phase>.5?'day':'night';
+  if(root.dataset.theme!==name){
+    root.dataset.theme=name;
+    for(const btn of themeButtons)btn.setAttribute('aria-pressed',String(btn.dataset.theme===name));
+  }
+  paintTheme();
+}
+function movieFrame(t){
+  const s=scenes.find(scene=>t<scene.at+scene.duration)||endScene;
+  if(s!==film.scene)setScene(s);
+  const age=t-s.at;
+  film.age=age;
+  filmLight(t);
+  const ending=s.kind==='end';
+  const opacity=ending?0:smooth(age/.29)*smooth((s.duration-age)/.32);
+  $('hero').style.opacity=opacity;
+  if(!ending){
+    const n=reduced.matches?film.line.length:floor(clamp((age-.17)/1.13)*film.line.length);
+    const line=film.line.slice(0,n);
+    if($('subtitle').textContent!==line)$('subtitle').textContent=line;
+    $('caret').style.opacity=n<film.line.length||age%.92<.58?'1':'0';
+  }
+  for(let i=0;i<scenes.length;i++){
+    const progress=clamp((t-scenes[i].at)/scenes[i].duration);
+    $('reel').children[i].firstChild.style.transform='scaleX('+progress+')';
+  }
+  $('timer').textContent='00:'+pad(floor(t))+' / 00:'+pad(runtime);
+  $('poster').style.opacity=ending?smooth((age-.9)/.92):0;
+  $('poster').setAttribute('aria-hidden',String(!ending));
+  if(ending)$('sceneNo').textContent=pad(scenes.length)+' / '+pad(scenes.length);
 }
 function play(){
   if(state.playing||state.finale||state.scope!=='year'){show();return}
   if(!total)return;
   restoreMotion=state.motion;setMotion(true);
-  state.playing=true;state.day=dayAt(0);state.elapsed=0;hover=-1;
-  describe();
+  film.original=root.dataset.theme;film.manual=false;
+  state.playing=true;state.elapsed=0;hover=-1;
+  $('wrap').classList.add('movie');
+  $('play').innerHTML=icon('stop')+'退出回放';
+  movieFrame(0);updateScene();
 }
 function advance(dt){
   state.t+=dt;
   while(pulses.length&&state.t-pulses[0].time>=1.3)pulses.shift();
   if(!state.playing)return;
-  state.elapsed+=dt;
-  const d=dayAt(state.elapsed);
-  if(state.day!==d){state.day=d;describe()}
-  if(state.elapsed>=19){
-    leave();state.finale=true;describe();
+  state.elapsed=min(runtime,state.elapsed+dt);
+  movieFrame(state.elapsed);
+  if(state.elapsed>=runtime){
+    state.playing=false;state.finale=true;
+    $('play').innerHTML=icon('back')+'返回全年';
+    $('wrap').classList.add('finished');
+    if(restoreMotion===false)setMotion(false);
   }
 }
+function closeFilm(){
+  film.scene=film.mask=null;
+  $('wrap').classList.remove('movie','finished');
+  delete $('wrap').dataset.scene;
+  $('hero').style.removeProperty('opacity');
+  $('poster').setAttribute('aria-hidden','true');
+  $('handle').textContent=D.demo?'示例数据':'@'+D.login;
+  if(!film.manual)chooseTheme(film.original,true);
+  updateScene();
+}
+setupPoster();
+
 for(const m of months.slice(0,monthCount)){
   const b=document.createElement('button');b.dataset.m=m.id;
   b.textContent=pad(m.id+1);b.title=(m.id+1)+' 月 · '+fmt(m.total)+' 次贡献';b.setAttribute('aria-label',b.title);
@@ -889,8 +1252,9 @@ document.onfullscreenchange=()=>{
 document.addEventListener('keydown',e=>{
   if(dialog.open||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Escape')show();
-  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();setMotion(!state.motion)}
+  else if(e.key===' '&&(state.playing||!e.target.closest('button'))){e.preventDefault();setMotion(!state.motion)}
   else if(e.key==='1'||e.key==='2')chooseTheme(e.key==='1'?'day':'night');
+  else if(film.scene)return;
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'||(e.target===track&&['Home','End'].includes(e.key))){
     e.preventDefault();
     const dir=e.key==='ArrowLeft'?-1:1;
@@ -906,7 +1270,7 @@ let prev=0;
 function loop(now){
   if(!document.hidden&&phase!==goal)stepTheme(now);
   if(!document.hidden&&(dirty||!dialog.open&&state.motion&&now-prev>1000/32)){
-    const dt=prev?min((now-prev)/1000,.1):0;
+    const dt=prev?min((now-prev)/1000,.25):0;
     prev=now;
     if(state.motion&&!dialog.open)advance(dt);
     drawField(dt);dirty=false;
@@ -917,6 +1281,8 @@ reduced.addEventListener('change',()=>{
   if(reduced.matches)chooseTheme(root.dataset.theme,true);
   setMotion(!reduced.matches);
 });
+document.addEventListener('visibilitychange',()=>{prev=0});
+dialog.addEventListener('close',()=>{prev=0});
 window.addEventListener('resize',updateScene);
 chooseTheme(initialTheme(),true);setMotion(state.motion);
 updateScene();describe();
