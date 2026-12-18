@@ -155,7 +155,6 @@ h1 span{letter-spacing:.035em;font-size:.96em}
 #play:hover{opacity:.83}
 #play:disabled{opacity:.6;cursor:default}
 #play svg{width:1.16em;height:1.16em}
-#overview{display:none}
 #timeline{flex:1;position:relative;height:100%;min-width:0}
 #track{cursor:crosshair;position:relative;width:100%;height:70%;touch-action:none}
 #bars{width:100%;height:100%;display:block}
@@ -195,7 +194,6 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
  #months button{font-size:10px;margin-top:0;height:25px}
  .transport{height:40%;justify-content:space-between}
  #play{min-width:8.15em;height:2.85em;border-radius:4px;font-size:13px;gap:6px}
- #overview{display:block;color:var(--muted);font-size:11px;letter-spacing:.03em}
  footer{bottom:calc(var(--bottom)*.33);font-size:10px;letter-spacing:0}
  #date{font-size:10px}
 }
@@ -207,7 +205,7 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
 /* A quiet frame around the film. The calendar comes back on exit. */
 #poster,#clock{display:none}
 .movie{--bottom:clamp(64px,10.6svh,126px)}
-.movie #timeline,.movie footer,.movie #overview{display:none}
+.movie #timeline,.movie footer{display:none}
 .movie #controls{height:var(--bottom);bottom:0;gap:3vw}
 .movie .transport{height:auto}
 .movie #hero{top:17%;height:auto}
@@ -343,6 +341,23 @@ header{z-index:2}
 #exportScore{flex:1;height:35px;min-width:0;font-size:13px}
 @media(max-width:450px){h1 b,h1 em{display:none}}
 @media(max-width:350px){.themes button{min-width:30px}.themes{margin-right:2px}h1{gap:4px}h1 span{font-size:11px}}
+
+.views{display:flex;align-items:center;gap:2px;margin-left:auto;margin-right:16px;pointer-events:auto;border-radius:30px;border:1px solid var(--line);padding:3px;background:color-mix(in srgb,var(--bg) 75%,transparent)}
+.views button{gap:7px;height:30px;min-width:74px;color:var(--muted);font-size:13px;font-weight:500;border-radius:24px}
+.views svg{width:17px;height:17px}
+.views button:hover{color:var(--ink)}
+.views button[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--bg))}
+.movie .views{display:none}
+@media(max-width:1020px){.views{margin-right:8px}.views button{min-width:36px}.views span{display:none}}
+@media(max-width:850px){.themes span{display:none}.themes button{min-width:35px}}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+  .views{position:absolute;right:0;top:calc(max(620px,100svh) - max(11px,2.3svh) - var(--bottom)*.2);transform:translateY(-50%);margin:0}
+  .views span{display:inline}.views button{min-width:clamp(52px,27vw - 35px,70px);gap:4px}
+}
+@media(min-width:701px) and (max-width:760px){
+  .tools #share span{display:none}.tools #share{padding:0;width:36px}
+}
+@media(max-width:310px){.views span{display:none}.views button{min-width:36px}}
 </style>
 </head>
 <body>
@@ -370,6 +385,11 @@ header{z-index:2}
   <canvas id="art" aria-label="字符山野。山野中的每个字符代表一次 GitHub 贡献。移动指针或在屏幕上滑动可拨动字符。"></canvas>
   <header>
     <h1><svg viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg><b>GitHub</b><em>/</em><span>2026 年度报告</span></h1>
+    <div class="views" role="group" aria-label="风景主题">
+      <button id="mountainMode" title="字符山野" aria-label="字符山野" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 19 8-15 8 15zm12-8 3-5 6 13h-5M7 10l3 2 3-2"/></svg><span>山野</span></button>
+      <button id="waterMode" title="滴水入海" aria-label="滴水入海" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7q2.5 2.7 5 0t5 0 5 0 5 0M2 12q2.5 2.7 5 0t5 0 5 0 5 0M2 17q2.5 2.7 5 0t5 0 5 0 5 0"/></svg><span>入海</span></button>
+      <button id="monoMode" title="滴水入海 · 黑白" aria-label="滴水入海 · 黑白" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="#000" stroke="none"/><circle cx="12" cy="12" r="9"/></svg><span>黑白</span></button>
+    </div>
     <div class="tools">
       <div class="themes" role="group" aria-label="昼夜主题">
         <button data-theme="day" aria-label="白昼 · 宣纸朱砂" title="白昼 · 宣纸朱砂 (1)" aria-pressed="false" aria-keyshortcuts="1"><svg aria-hidden="true"><use href="#i-sun"/></svg><span>白昼</span></button>
@@ -393,7 +413,7 @@ header{z-index:2}
         <button id="tryTrack">试听配乐</button>
       </div>
       <label>背景音乐<input id="musicLevel" type="range" min="0" max="100" value="60"><output for="musicLevel">60%</output></label>
-      <label>终端音效<input id="fxLevel" type="range" min="0" max="100" value="30"><output for="fxLevel">30%</output></label>
+      <label><span id="fxLabel">终端音效</span><input id="fxLevel" type="range" min="0" max="100" value="30"><output for="fxLevel">30%</output></label>
     </section>
   </header>
   <section id="hero" aria-label="贡献概览">
@@ -409,7 +429,6 @@ header{z-index:2}
   <section id="controls" aria-label="年度回放与贡献时间线">
     <div class="transport">
       <button id="play"><svg><use href="#i-play"/></svg>年度回放</button>
-      <span id="overview"></span>
     </div>
     <div id="clock" aria-hidden="true"><span id="sceneNo"></span><div id="reel"></div><span id="timer"></span></div>
     <div id="timeline">
@@ -502,15 +521,35 @@ const mouse={x:0,y:0,strength:0,over:false};
 const pulses=[];
 const dialog=document.querySelector('dialog'),exporter=$('exporter');
 $('handle').textContent=D.demo?'示例数据':'@'+D.login;
-document.title+=' · '+$('handle').textContent;
+const modeKey='github-2026.ascii.landscape';
+let mode='water',mono=false;
+try{
+  const saved=localStorage.getItem(modeKey);
+  if(saved==='mountain')mode='mountain';
+  mono=saved==='mono';
+}catch{}
 const cached=!D.demo&&new URLSearchParams(location.search).get('cached')==='1';
 $('date').textContent=D.demo?'示例截至 '+D.asOf.replaceAll('-','.'):
   (cached?'上次快照 ':'更新于 ')+stamp;
 $('date').title=D.demo?'模拟贡献日历':(cached?'更新失败，显示上次成功保存的数据。':'')+'北京时间 '+stamp;
-$('overview').textContent='滑动山野，拨动字符';
-$('notes').innerHTML='<h3>一笔贡献，一个字符</h3><p>山野由 '+fmt(total)+' 个字符组成，每个字符对应一次 GitHub 贡献。它们从左到右按日期排列，越活跃的日子占据的范围越宽。天空、日月和山势是装饰，不参与计数。</p>'+
-  '<h3>探索这一年</h3><p>点击月份，高亮当月的字符。拖动时间线选择某一天，当天的字符会环绕太阳或月亮。方向键可切换日期，按 Esc 返回全年。年度回放会选取你的贡献里程碑，结束时停在年度海报。按空格暂停或继续，按 1 切到白昼「宣纸朱砂」，按 2 切到夜晚「暮蓝杏月」。</p>'+
+$('notes').innerHTML='<h3>一笔贡献，一个字符</h3><p id="guide"></p>'+
+  '<h3>探索这一年</h3><p>点击月份，高亮当月的字符。拖动时间线选择某一天，<span id="dayGuide"></span>方向键可切换日期，按 Esc 返回全年。按空格暂停或继续，按 1 切到白昼「宣纸朱砂」，按 2 切到夜晚「暮蓝杏月」。</p>'+
   '<h3>统计口径</h3><p id="source"></p>';
+function describeMode(){
+  const water=mode==='water',name=mono?'滴水入海 · 黑白':water?'滴水入海':'字符山野';
+  const active=mono?'mono':mode;
+  for(const key of ['water','mono','mountain'])$(key+'Mode').setAttribute('aria-pressed',String(key===active));
+  document.title='GitHub 2026 · '+name+' · '+(D.demo?'示例数据':'@'+D.login);
+  $('info').title='关于'+name;
+  $('info').setAttribute('aria-label',$('info').title);
+  $('title').firstChild.textContent=name+' ';
+  $('dayGuide').textContent=water?'当天的字符会在海面上聚成涟漪。':'当天的字符会环绕太阳或月亮。';
+  $('fxLabel').textContent=water?'水声音效':'终端音效';
+  $('guide').textContent='全年总览中，'+(water?'海面':'山野')+'由 '+fmt(total)+' 个字符组成，每个字符对应一次 GitHub 贡献。它们从左到右按日期排列。'+(water?
+    '年度回放从第一滴水开始，经细流、瀑布和江河，最后汇入海洋。沿途的水花和景物只作装饰，日期和数字来自贡献日历。':
+    '天空、日月和山势是装饰，不参与计数。年度回放会选取你的贡献里程碑。');
+  canvas.setAttribute('aria-label',name+'。'+$('guide').textContent+'移动指针或在屏幕上滑动可拨动字符。');
+}
 $('source').textContent=D.demo?'当前展示的是 2026 年模拟数据。按仓库 README 中的步骤，可以在本地生成你的报告。':
   (cached?'更新失败，当前显示上次快照。':'')+'@'+D.login+' 的 GitHub 贡献日历，包含当前账号可见的每日贡献汇总，可能包含私有贡献。统计至 '+D.asOf+'，更新于 '+stamp+'（北京时间）。';
 
@@ -546,6 +585,7 @@ function blend(a,b,k){
   return '#'+rgb.toString(16).padStart(6,'0');
 }
 function skyColors(t){
+  if(mono)return waterBlend(inkLooks.drop,inkLooks.river,t);
   if(t===0)return night;
   if(t===1)return day;
   const [a,b,k]=t<.39?[night,violet,smooth(t/.39)]:
@@ -564,12 +604,12 @@ function skyColors(t){
   c.layers=a.layers.map((v,i)=>blend(v,b.layers[i],a===violet?smooth(k*3.9-.32*i):k));
   return c;
 }
-function paintTheme(){
-  color=skyColors(phase);
+function paintTheme(palette=skyColors(phase)){
+  color=palette;
   for(const prop of ['bg','ink','muted','line','accent'])root.style.setProperty('--'+prop,color[prop]);
   root.style.setProperty('--daylight',smooth(phase));
   root.style.colorScheme=phase>.49?'light':'dark';
-  landscape.light(phase);
+  landscape.light(phase,color);
   if(R&&!film.scene)drawBars();
   root.toggleAttribute('data-transitioning',phase!==goal);
   dirty=true;
@@ -609,9 +649,11 @@ function initialTheme(){
 function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]){
   const ctx=canvas.getContext('2d',{alpha:false});
   let W,H,R,portrait,land,sky,atlas,moon,marks,safeY,phase=0,color=night;
-  function light(value){
-    if(phase!==value){
-      phase=value;color=skyColors(phase);
+  const water=mode==='water';
+  let waterline,detail;
+  function light(value,palette=skyColors(value)){
+    if(phase!==value||color!==palette){
+      phase=value;color=palette;
       if(W){paintSky();tintType()}
     }
     return color;
@@ -620,6 +662,10 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     W=width;H=height;R=scale;portrait=vertical;safeY=clearance;
     canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);
     ctx.setTransform(R,0,0,R,0,0);
+    waterline=portrait?.565:.411;
+    // The film exports at full density. Smaller live viewports need fewer
+    // particles for the same coverage. Calendar marks are never subsampled.
+    detail=clamp(min(W,H)/1080,.52,1);
     terrain();setupSky();typeAtlas();
     if(!state.motion)for(const p of marks)p.lit=selected(p);
     setMask();
@@ -665,11 +711,13 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     const r=min(W*(portrait?.113:.077),H*(portrait?.098:.13));
     const x=W*(portrait?.697:.714),y=H*(portrait?.551:.334);
     moon={x,y,r};
-    discs=[disc(r,night),disc(r,day)];
-    horizon=new Path2D();
-    horizon.moveTo(0,0);
-    for(let i=0;i<=512;i++)horizon.lineTo(W*i/512,H*ridge(i/512,0)+r*.042);
-    horizon.lineTo(W,0);horizon.closePath();
+    if(!water){
+      discs=[disc(r,night),disc(r,day)];
+      horizon=new Path2D();
+      horizon.moveTo(0,0);
+      for(let i=0;i<=512;i++)horizon.lineTo(W*i/512,H*ridge(i/512,0)+r*.042);
+      horizon.lineTo(W,0);horizon.closePath();
+    }
     seed=177;
     stars=[];streaks=[];
     for(let i=0;i<floor(W*H/1630);i++){
@@ -677,7 +725,7 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
       const f=1-.89*(1-smooth((px/W-(portrait?.71:.32))/.23))*(1-smooth((py/H-.39)/.2));
       stars.push([px,py,sz,(.18+.7*random())*f]);
     }
-    for(let j=0;j<54;j++){
+    if(!water)for(let j=0;j<54;j++){
       const px=(random()-.5)*r*5.2,py=(.1+random()*.99)*r;
       if(px*px+py*py<r*r)continue;
       streaks.push([px,py,r*(.08+random()**2*.81),random()+.35,.14+random()*.38]);
@@ -692,6 +740,21 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     air.addColorStop(0,color.sky+'00');air.addColorStop(.18,color.sky+'18');air.addColorStop(.46,color.sky+'6E');
     air.addColorStop(.52,color.sky+'77');air.addColorStop(.58,color.sky+'6B');air.addColorStop(.87,color.sky+'00');
     c.fillStyle=air;c.fillRect(0,0,W,H);
+    if(water){
+      // A diffuse band of light across the open horizon, with no solar disc.
+      const mist=c.createLinearGradient(0,0,0,H);
+      mist.addColorStop(0,color.sky+'00');
+      mist.addColorStop(waterline,color.layers[2]+'2D');
+      mist.addColorStop(.89,color.sky+'00');
+      c.fillStyle=mist;c.fillRect(0,0,W,H);
+      c.fillStyle=color.ink;
+      for(const [px,py,sz,a] of stars){
+        c.globalAlpha=a*(1-phase)*.67*smooth((waterline-py/H)/.14);
+        c.fillRect(px,py,sz,sz);
+      }
+      c.globalAlpha=1;
+      return;
+    }
     const sunset=sin(phase*PI)**3;
     if(sunset>.001){
       const glow=c.createRadialGradient(x,H*ridge(x/W,0),0,x,H*ridge(x/W,0),r*4.5);
@@ -756,6 +819,21 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
   // Perspective makes cells finer at the horizon. Rounding cumulative weights
   // gives exactly one foreground mark per contribution, including on resize.
   function terrain(){
+    if(water){
+      const points=[];
+      seed=211;
+      // Rows get coarser towards the viewer. Round the running count, not each row.
+      const rows=max(1,Math.round(sqrt(total*(1-waterline)*H/W)*.86));
+      for(let row=0;row<rows;row++){
+        const q=(row+1)/rows,n=Math.round(total*q*(1.33-.33*q))-points.length;
+        for(let j=0;j<n;j++){
+          const u=(j+.5+.52*(random()-.5))/n,v=(row+.5+.76*(random()-.5))/rows;
+          points.push({u,z:v*(.55+.45*v),w:random(),k:random(),shade:random(),size:clamp(W/n*2.46,3,33),
+            x:W*u,vx:0,vy:0,lit:1,halo:0});
+        }
+      }
+      assignDays(points,[]);return;
+    }
     if(!total){land=[];marks=[];return}
     const columns=[],points=[];
     const pitch=sqrt(W*H*(portrait?.245:.415)/total);
@@ -784,11 +862,14 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
           fade:1-smooth((height-.827)/.172),vx:0,vy:0,lit:1});
       }
     }
+    assignDays(points,columns);
+  }
+  function assignDays(points,columns){
     const order=points.slice().sort((a,b)=>a.x-b.x);
     // Keep the interactive calendar ordered by date. In the film scatter each
     // day's characters across the whole field, keeping a stable seed on resize.
     lettering(order);
-    if(film.scene)for(let i=order.length-1;i>0;i--){
+    if(film.scene&&!water)for(let i=order.length-1;i>0;i--){
       const j=floor(random()*(i+1));
       [order[i],order[j]]=[order[j],order[i]];
     }
@@ -839,7 +920,9 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
   function tintType(){
     const c=atlas.getContext('2d');
     c.globalCompositeOperation='source-over';
-    [...color.layers,color.hot,color.accent,color.ink].forEach((fill,row)=>{
+    const layers=color.glyphs||(water?waterInk.map((v,i)=>
+      blend(v,dayInk[i],smooth((phase-.32)/.36))):color.layers);
+    [...layers,color.hot,color.accent,color.foam||color.ink].forEach((fill,row)=>{
       c.fillStyle=fill;c.fillRect(0,row*48,atlas.width,48);
     });
     c.globalCompositeOperation='destination-in';
@@ -910,7 +993,7 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
       }));
     }
     const polar=kind==='trail'||kind==='peak';
-    if(polar||kind==='end'){
+    if(polar||(kind==='end'&&!water)){
       const strength=kind==='end'?fold*.34:rise*fall*(kind==='peak'?.84:1.4);
       const teal=phase>.48?'#136b70':'#5dffd5',blue=phase>.48?'#825277':'#8597ff';
       const stride=max(5,W/230),h=H*(portrait?.16:.23);
@@ -946,6 +1029,12 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
   }
   // Trails are sampled along the approach to each mark's resting point.
   function frameClearance(x,y){
+    if(water){
+      const u=x/W,v=y/H,x0=u*1.1,y0=max(0,v-.27)*1.48;
+      const quiet=portrait?smooth((v-.337)/.147):
+        smooth((sqrt(x0*x0+y0*y0)-.451)/.283);
+      return mix(1,.013+.987*quiet,caption)*smooth((v-.065)/.115)*smooth((1-v)/.064);
+    }
     const header=smooth((y/H-.106)/.047);
     const side=portrait?0:smooth((x/W-.34)/.085);
     return header*max(side,smooth((y/H-(portrait?.365:.50))/.085));
@@ -969,6 +1058,7 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
   }
 
   function drawField(dt){
+    if(water){drawWater(dt);return}
     const t=state.t,move=state.motion;
     const effect=movieEffect(),fold=effect?.fold||0;
     const first=effect?.kind==='first',number=effect?.form||0;
@@ -1141,6 +1231,1352 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     ctx.globalAlpha=1;
   }
 
+  // Water uses the same type atlas, calendar and clock for playback and exports.
+  // Additional spray, banks and reflections in the film are scenery.
+  let sceneAlpha=1,caption=1;
+  function glyph(ch,tint,x,y,size,alpha,stretch=1){
+    const a=alpha*sceneAlpha;
+    if(a<.008||size<=0)return;
+    ctx.globalAlpha=min(1,a);
+    ctx.drawImage(atlas,ch*48,tint*48,48,48,x-size*stretch*.5,y-size*.5,size*stretch,size);
+  }
+  function glow(x,y,w,h,ink,alpha){
+    ctx.save();ctx.translate(x,y);ctx.scale(w,h);
+    const g=ctx.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,ink);g.addColorStop(1,ink+'00');
+    ctx.fillStyle=g;ctx.globalAlpha=sceneAlpha*alpha;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  // A pair of sails, a pennant and a broken reflection in the swell.
+  function sail(x,y,h,t){
+    if(h<1)return;
+    ctx.save();ctx.translate(x,y);ctx.rotate(.046*sin(t*1.53)+.03);
+    const step=h/17;
+    for(let i=0;i<17;i++){
+      const v=i/17,w=(.35*v+.076*sin(v*PI))*h;
+      const py=(v-1)*h;
+      glyph(9,7,0,py,step*2.18,.84);
+      for(let j=1;j*step<=w;j++){
+        const px=step*j+.8*sin(v*PI);
+        glyph(j===floor(w/step)?10:18,phase>.5?5:7,-px,py,step*2.1,.95);
+        if(v>.3)glyph(4,6,px*.92,py+.014*h,step*1.98,.91);
+      }
+    }
+    for(let i=0;i<3;i++)glyph(3,6,(i+1)*step,-h+step*.3,step*2,.9);
+    for(let j=-10;j<=10;j++){
+      const v=j/10;
+      glyph(18,5,step*j,-step*v*v,step*2.5,.98);
+      if(abs(j)<9)glyph(3,7,step*j,step,step*2.25,.91);
+      const z=(j+11)*.047;
+      glyph(2,j%2?5:6,sin(z*63+t*2)*h*.17,z*h*.61+2*step,step*2.2,(1-z)*.68,3.5);
+    }
+    ctx.restore();
+  }
+  function gulls(t,horizonY){
+    const scale=min(W,H);
+    for(const [a,b,d] of [[0,0,1],[.047,-.047,.64],[-.055,-.022,.48],[-.083,.017,.34]]){
+      const x=W*(.752+a+.045*sin(t*.38));
+      const y=horizonY+H*(b-.076+.018*sin(t*.72+d*16));
+      const r=scale*(portrait?.026:.018)*d;
+      const lift=.24+.36*sin(t*2.55+d*27);
+      for(let side=-1;side<=1;side+=2)for(let i=0;i<=8;i++){
+        const v=i/8;
+        glyph(i===0?4:2,7,x+r*v*side,y-r*(v*lift+.2*sin(PI*v)),max(3.1,r*.45),.98,1.38);
+      }
+    }
+  }
+  function breaker(u,t){
+    const offset=(u-.769-.032*cos(1.16*t))/(portrait?.25:.174);
+    return exp(-offset*offset)*(.93+.088*sin(t*2.13)+.056*cos(u*27-t*3.13));
+  }
+  function sea(t,dt,fold){
+    // After the ride, lift the view from water level before folding
+    // the wave into the year. The interactive overview stays unchanged.
+    const lift=film.scene?smooth((t-waterAt.sea-surfLead-8.86)/1.14):1;
+    const h0=mix(portrait?.72:.62,waterline,lift)*H,span=H-h0;
+    const motion=state.motion,skew=motion?1-exp(-dt*11):1;
+    mouse.strength=mix(mouse.strength,Number(mouse.over&&motion),skew);
+    const radius=min(W,H)*.153;
+    const near=state.scope==='day'||(state.scope==='month'&&months[state.id].total<20);
+    if(fold<1){
+      const alpha=sceneAlpha;sceneAlpha*=1-fold;
+      gulls(t,h0-H*(portrait?.11:.155));
+      sceneAlpha=alpha;
+    }
+    // Very sparse calendars still have a waterline beneath the data.
+    // Fine strokes on the poster keep the sea visible as the glyphs lift.
+    const backdrop=max(fold,1-smooth(total/1600));
+    if(backdrop>0){
+      const base=mix(h0,H*(portrait?.81:.835),fold);
+      const size=min(W,H);
+      const stride=max(1.4,size/325);
+      ctx.fillStyle=color.layers[3];
+      for(let j=0;j<28;j++){
+        const z=j/28;
+        for(let x=0;x<W;x+=stride){
+          const u=x/W;
+          const ripple=sin(u*19+j*.47-t*1.45)+.53*cos(u*33-j*.4+t);
+          const y=base+(H-base)*(z+(z+.14)*.14*ripple);
+          const glimmer=sin(135*u+j*7.6+t)*.55+.45*cos(u*87-j*3.8-t);
+          if(glimmer<.08)continue;
+          const gap=1-fold*(1-smooth((abs(u-.5)-.12)/.23));
+          ctx.globalAlpha=sceneAlpha*backdrop*gap*glimmer*(1-z*z)*.46;
+          ctx.fillRect(x,y,stride*.83,max(.8,stride*.36));
+        }
+      }
+    }
+    for(const p of marks){
+      const {u,z,w,k,shade}=p;
+      // A long swell breaks to the left. The upper rows turn into spindrift,
+      // then the face curls over, falling back into the shorter waves below.
+      const curl=breaker(u,t)*lift,d=(z-.24)/.5;
+      const ripple=sin(84*u+z*47-t*3.5)+.65*cos(142*u-z*37+t*2);
+      const chop=sin(26*u+z*8-t*2.2)+.43*cos(58*u-z*14+t*1.7);
+      let v,foam,a,tint,ch,stretch=1;
+      let x=p.x+p.size*.18*ripple,size=p.size*(.84+.32*k);
+      if(d>=0&&d<1){
+        const fx=d**1.41,foamLine=.084+.062*sin(32*u+3*t)+.037*ripple;
+        const face=sin(66*u+8*d+chop*2+t*2.5)+.6*cos(136*u-14*d-t*3.2);
+        const lip=.244-.51*curl+.037*chop+.012*ripple;
+        const hook=exp(-((u-.715-.032*cos(1.16*t))**2)/.007);
+        v=mix(lip,.774+.047*chop,fx)+.012*face;
+        x+=W*(curl*.087*sin(d*PI)-hook*.155*(1-d)**5)*min(1,(1-u)*9);
+        foam=smooth((foamLine-d+.19*w)/.14);
+        const fork=sin(u*313+2*t)+.5*cos(u*165-2*t);
+        v+=hook*(1-d)**9*(.136+.055*fork)-foam*curl*.096*k**4;
+        x-=W*.026*hook*(1-d)**9*fork;
+        a=(.60+.29*face+.12*shade-.3*d)*(.63+.45*w)+.46*foam;
+        tint=foam>.6?shade>.95?5:shade>.38?7:3:face>.83?3:d>.59?1:w>.28?2:4;
+        ch=foam>.46?k>.64?4:w>.73?5:0:face<-.6?0:w>.91?12:d<.42?10:d<.72?9:8;
+        size*=1+.34*curl+.21*foam;
+      }else{
+        const back=d<0;
+        const surge=sin(z*45-u*8+1.25*chop-2.5*t);
+        v=back?z*1.35+.027*chop+.018*surge:z+.071*chop+.049*surge;
+        v+=.011*ripple;
+        foam=clamp(.35+.4*surge+.22*ripple+.29*(shade-.5));
+        a=(.15+.82*foam)*(.61+.51*w)*(back?.5*(1-smooth(curl*3)):1);
+        ch=foam>.87?w>.68?5:3:k>.5?12:2;
+        tint=foam>.86?7:foam>.63?3:w>.5?1:4;
+        stretch=ch===2||ch===3?1.24+.82*w:1;
+      }
+      if(v>.79)v=.79+.2*(1-exp(-5*(v-.79)));
+      const inset=max(0,safeY-h0+7)*(1-smooth((u-.385)/.15));
+      let y=h0+inset+v*(span-inset);
+      const lifted=near&&(state.scope==='day'?p.day===state.id:p.month===state.id);
+      if(lifted||p.halo>.001){
+        p.halo=mix(p.halo,Number(lifted),motion?1-exp(-dt*6):1);
+        const n=days[p.day].n,rings=Math.ceil(n/64),band=p.index%rings;
+        const theta=2*PI*floor(p.index/rings)/Math.ceil((n-band)/rings)+t*.26+band*2+p.day*.26;
+        const r=min(W,H)*(.187+.031*band+.008*sin(3*t+band));
+        x=mix(x,W*(portrait?.5:.68)+cos(theta)*r,p.halo);
+        y=mix(y,h0+span*.38+sin(theta)*r*.46,p.halo);
+        size=mix(size,clamp(r*(n>90?.097:.155),8,24),p.halo);
+        if(p.halo>.35){tint=5;ch=w>.6?4:5;a=.96;stretch=1}
+      }
+      if(fold>0){
+        const f=smooth((fold-.12*k)/.88);
+        x=mix(x,p.tx,f)+sin(p.u*18+z*12+t)*f*(1-f)*.29*H;
+        y=mix(y,p.ty,f)-f*(1-f)*H*(.4+.89*w);
+        size=mix(size,p.ts,f);stretch=mix(stretch,1,f);
+        if(f>.48){ch=shade>.57?18:shade>.24?20:4;tint=w>.84?6:7}
+        a=mix(a,.86+.13*sin(p.tx/W*16-t)+.1*w,f);
+      }
+      let fx=0,fy=0;
+      if(mouse.strength>.01){
+        const dx=x-mouse.x,dy=y-mouse.y,d=(dx*dx+dy*dy)/(radius*radius);
+        if(d<1){
+          const push=(1-d)**2*mouse.strength;
+          fx=dx*push;fy=dy*push-radius*push*.18;
+          a+=push*.71;ch=12;
+        }
+      }
+      for(const q of pulses){
+        const dx=x-q.x,dy=(y-q.y)*2.5,age=state.t-q.time;
+        const dist=sqrt(dx*dx+dy*dy)/radius-age*3.6;
+        const lift=sin(14*dist)*max(0,1-abs(dist)*2.1)*(1-age/1.3);
+        fy+=lift*radius*.12;a+=abs(lift);
+      }
+      p.vx=mix(p.vx,fx,skew);p.vy=mix(p.vy,fy,skew);
+      p.lit=mix(p.lit,selected(p),skew);
+      const edge=1-.96*smooth((v-.74)/.26);
+      const clear=film.scene?frameClearance(x,y):1;
+      a*=mix(edge*clear,1,max(fold,p.halo));
+      if(!film.scene)a=max(.019,a);
+      if(p.lit>1.2){tint=6;a=max(.4,a)}
+      glyph(ch,tint,x+p.vx,y+p.vy,size,a*p.lit,stretch);
+    }
+    if(fold<1){
+      const alpha=sceneAlpha;sceneAlpha*=(1-fold)*(state.scope==='year'?1:.45);
+      sail(W*(.354+.03*sin(t*.46)),h0+span*(.412+.037*sin(t*2.15)),min(W,H)*.099*lift,t);
+      sceneAlpha=alpha;
+    }
+  }
+  function bead(x,y,r,tail,alpha){
+    // Sample the bright rim and the two highlights of a drop of water.
+    const step=r/13;
+    for(let j=-13;j<=13;j++){
+      const v=j/13,half=sqrt(1-v*v),width=half*(1-tail*(1-v)*.38);
+      const py=y+r*(v-tail*max(0,-v)**2*.74);
+      for(let i=-13;i<=13;i++){
+        const u=i/13;
+        if(abs(u)>width)continue;
+        const rim=(abs(u)/max(.01,width))**6;
+        const gleam=exp(-19*((u+.3)**2+(v+.34)**2));
+        const flash=exp(-11*((u-.19)**2+(v-.72)**2));
+        const a=.14+rim*.97+gleam+flash*.9;
+        glyph(a>.73?18:a>.38?4:0,flash>.48?5:a>.72?7:3,x+u*r,py,step*2.34,a*alpha);
+      }
+    }
+  }
+  const impact=j=>.85+.82*j;
+  const dropX=j=>W*(portrait?[.33,.72,.52]:[.562,.791,.668])[j];
+  const dropY=j=>H*(portrait?[.702,.614,.79]:[.638,.545,.749])[j];
+  function drops(t){
+    const scale=min(W,H);
+    for(let j=0;j<3;j++){
+      const age=t-impact(j),x=dropX(j),y=dropY(j);
+      const r=scale*(portrait?1.52:1.18)*[.042,.032,.053][j];
+      const depth=portrait?.32:.21;
+      const fall=clamp(1+age/.78);
+      if(age<0){
+        if(!fall)continue;
+        const py=y-(1-fall*fall)*H*(portrait?.239:.44);
+        const show=smooth(fall*4);
+        glow(x,py,r*2.9,r*3.8,color.layers[3],show*.23);
+        bead(x,py,r,.54+.45*fall,show);
+        for(let i=0;i<6;i++)glyph(i%2?0:4,3,x,py-r*(2+i*.55),r*.24,show*.6*(1-i/6));
+        continue;
+      }
+      const fade=1-smooth(age/3.42);
+      glow(x,y,scale*.4,scale*.09,color.layers[3],fade*.19);
+      for(let band=0;band<6;band++){
+        const life=age-band*.093;
+        if(life<=0)break;
+        const radius=scale*(.025+.338*life**.67),steps=Math.ceil(5.9*radius/max(2,scale*.005));
+        for(let i=0;i<steps;i++){
+          const angle=2*PI*i/steps,dx=cos(angle),dy=sin(angle);
+          const px=x+dx*radius,py=y+dy*radius*depth+sin(19*angle+3*age)*scale*.002;
+          const reflection=abs(dx)<.2&&band%2===0;
+          const light=fade*(.76+.24*sin(angle*121+3*age))*(1-band*.128)*(.61+.39*cos(angle*7+life));
+          glyph(i%9===0?4:i%3===0?12:2,reflection?5:band%2?2:3,px,py,scale*.015,light,1.42);
+        }
+      }
+      seed=669+j;
+      for(let i=0;i<105;i++){
+        const v=age/(.35+.79*random()),angle=i*2.4,span=r*(.25+random()*.69+v*4);
+        const height=r*(1+random()*2.4),size=r*(.26+.27*random());
+        if(v>1)continue;
+        glyph(i%5?0:5,i%7?3:5,x+span*cos(angle),y+span*depth*sin(angle)-height*v*(1-v)*4,
+          size,1-v*v);
+      }
+      // A rebound column pinches off into one smaller drop.
+      const v=clamp(age/1.01),lift=4*v*(1-v);
+      if(lift>0){
+        const py=y-2.62*r*lift;
+        for(let i=0;i<180;i++){
+          const u=random(),dx=(random()-.5)*r*(1.67-u*1.42);
+          glyph(i%2?9:4,3,x+dx,y-1.9*r*u*lift*(1-v),r*.24,(1-u)*lift);
+        }
+        bead(x,py,r*lift*.48,.24,lift);
+      }
+    }
+  }
+
+  // The stream pours over the near edge. Downstream the river follows
+  // the projected pool until the airborne view takes over its strokes.
+  function channel(t,wide,{pool,opening=0,surfaceSample,head}={}){
+    const alpha=sceneAlpha,scale=min(W,H),step=scale*.008;
+    const riverAge=t+diveDuration-waterAt.river;
+    const flight=wide?smooth(riverAge/(waterAt.sea-waterAt.river+.8)):smooth((t-4)/5.8);
+    const approach=head?smooth((t-5.4)/2.13):0;
+    const gather=wide?1:smooth((t-2.5)/1.96);
+    const join=pool?1-smooth((riverAge-1.13)/.73):0;
+    const normal=(waterline+.044-.084*flight)*H;
+    const h0=pool?mix(normal,pool.y,join):normal,span=H-h0;
+    const heading=pool?mix(.699,pool.u,join):.699;
+    const shore=wide?smooth((riverAge+.35)/1.84)*(1-opening):smooth((t-3.24)/1.42)*(1-approach);
+    const depth=wide?smooth((riverAge+.27)/1.72):1;
+    function course(v){
+      if(wide){
+        const bend=-.33*v+.176*sin(10*v+.21)*sin(v*PI)+.17*v*(flight-.5);
+        return heading+bend*(.16+.84*depth);
+      }
+      return .698-.315*v+.184*sin(16*v-.47)*sin(v*2.65)+v*.092*(flight-.5);
+    }
+    function width(v){
+      if(wide){
+        const tail=(.021+.46*v**1.25)*(.94+.21*flight);
+        const neck=pool?mix(.021,pool.half,join):.021;
+        return tail*depth+(neck+.096*v)*(1-depth)+(neck-.021)*depth*(1-v)**5;
+      }
+      return (.006+.113*v**1.21)*(.94+.21*flight);
+    }
+    if(shore>.002){
+      sceneAlpha=alpha*shore;
+      for(let layer=0;layer<3;layer++){
+        for(let i=0;i*step<W;i++){
+          seed=1337+layer*12347+i*503;
+          const u=i*step/W,gap=abs(u-heading);
+          const profile=.55+.23*sin(u*18+layer*7)+.14*sin(u*41+layer)+.06*cos(u*83+layer)+.05*random();
+          const base=h0+span*(.015+layer*.043)+H*opening*.17;
+          const height=span*profile*min(1,gap*4.6)*(wide?.4:.28)*(1-.16*layer);
+          for(let j=0;j*step<height;j++){
+            const x=i*step,y=base-height+j*step;
+            const light=(.07+.36*random())*(1-j*step/height)**1.3;
+            glyph(j<2?4:random()>.6?8:1,layer,x,y,step*2.5,light*frameClearance(x,y));
+          }
+        }
+      }
+    }
+    sceneAlpha=alpha;
+    seed=wide?752:763;
+    // Keep the upper river sparse when it covers only a sliver of the frame.
+    const count=wide?Math.ceil(11000*detail*(.24+.76*depth)):Math.ceil(6200+6200*approach*detail);
+    const speed=wide?t*.134:min(5.4,t)*.222-.111*max(0,t-5.4);
+    for(let n=0;n<count;n++){
+      const across=random()*2-1,noise=random(),index=random();
+      const v=(index+speed*(1-.23*across**2)+3)%1;
+      const branch=!wide&&n%6===0,side=n%12===0?1:-1;
+      let centre=course(v),half=width(v);
+      if(branch){
+        const junction=side>0?.585:.348;
+        if(v>junction)continue;
+        centre+=side*.445*((junction-v)/junction)**1.6*(1-approach);
+        half*=.36;
+      }
+      const ripple=sin(v*97-t*4.5+across*6)+.59*cos(v*173-t*5-across*15);
+      let x=W*(centre+half*(across+.03*ripple));
+      let y=h0+span*v+scale*.003*ripple;
+      const edge=abs(across)>.94;
+      const glitter=abs(across+.43*sin(18*v-3*t))<.17&&noise+.28*ripple>.81;
+      let tint=glitter?noise>.83?5:6:edge?7:ripple>.65?3:noise>.45?2:1;
+      let bright=(edge?.91:.41+.26*ripple+.24*noise)*(1-smooth((v-.74)/.26));
+      let size=step*(.88+v*1.96),stretch=wide?1.55:1;
+      let ch=edge?4:noise>.91?5:noise>.56?12:2;
+      if(wide)size/=sqrt(detail);
+      if(gather<1){
+        // The three rings supply two tributaries and the central stream.
+        const j=branch?(side>0?1:0):2,angle=index*2*PI;
+        const age=t-impact(j)-.093*floor(noise*6);
+        const radius=scale*(.025+.338*max(0,age)**.67);
+        const f=smooth((t-2.5-.4*noise-.31*index)/1.25);
+        x=mix(dropX(j)+radius*cos(angle),x,f);
+        y=mix(dropY(j)+radius*sin(angle)*(portrait?.32:.21),y,f);
+        size=mix(step*1.6,size,f);
+        bright*=gather;
+      }
+      if(head){
+        // As the eye drops towards the surface, the same stream strokes
+        // acquire depth. The last metre meets the crest at y=112, z=-8.
+        const u=-across*.5,d=60*v;
+        const bx=-5+u*(16.8-.135*d)+3.6*sin(d*.17)*smooth(d/17);
+        const by=112+.04*d+.088*ripple;
+        head(bx,by,-8-d+1.23*cos(26*u)+.9*sin(29*u),true);
+        if(head.depth<=.45&&approach===1)continue;
+        const visible=head.depth>.45;
+        x=mix(x,visible?clamp(head.x,-W,2*W):x,approach);
+        y=mix(y,visible?min(H*1.4,head.y):H*1.4,approach);
+        size=mix(size,clamp(head.scale*(.57+.52*noise),1.3*step,step*4.4),approach);
+        const tip=1-smooth(d/6);
+        bright=mix(bright,.57+.24*ripple+.38*tip,approach);
+        if(approach>.4&&tip>.27){ch=noise>.66?4:noise>.32?12:9;tint=noise>.42?7:3}
+        if(approach>.7&&v<.352&&noise>.68&&head.scale){
+          glyph(9,tint,x,y+size*.49,size*1.42,.56*approach*frameClearance(x,y));
+        }
+      }
+      if(wide&&opening>0){
+        // Each stroke keeps its lateral order as the camera turns downstream.
+        const p=surfaceSample(across,v,noise);
+        x=mix(x,p.x,opening);y=mix(y,p.y,opening);
+        size=mix(size,p.size,opening);stretch=mix(stretch,p.stretch,opening);
+        bright=mix(bright,p.alpha,opening);
+        if(noise<opening){ch=p.ch;tint=p.tint}
+      }
+      if(x<-size||x>W+size||y<-size||y>H+size)continue;
+      glyph(ch,tint,x,y,size,bright*frameClearance(x,y),stretch);
+    }
+    if(shore>.002){
+      sceneAlpha=alpha*shore;
+      seed=593;
+      for(let n=0;n<3500;n++){
+        const v=random(),side=random()>.5?1:-1,offset=random();
+        const x=W*(course(v)+side*(width(v)+offset**2*.32+.008*sin(v*180)+opening*.55));
+        const y=h0+span*v;
+        const fade=(1-smooth((v-.77)/.23))*frameClearance(x,y);
+        const light=(1-offset)*(.17+.41*random())*fade;
+        glyph(n%3?0:4,n%4?0:3,x,y,step*(1.36+v*1.4),light);
+      }
+      if(!wide){
+        for(let j=0;j<34;j++){
+          const x=W*random(),y=h0+span*(random()*.82+.04*sin(t+j));
+          const a=(.5+.5*sin(7*j+2*t))*frameClearance(x,y);
+          glow(x,y,step*3,step*3,color.accent,.23*a);
+          glyph(5,6,x,y,step*2.65,a);
+        }
+      }
+    }
+    sceneAlpha=alpha;
+  }
+  // Project in world units so that moving the camera changes parallax,
+  // apparent size, and the direction of every falling strand.
+  function camera(ex,ey,ez,tx,ty,tz,bank,focal,cx,cy){
+    const dx=tx-ex,dy=ty-ey,dz=tz-ez;
+    const flat=Math.hypot(dx,dz),len=Math.hypot(flat,dy);
+    const fx=dx/len,fy=dy/len,fz=dz/len,rx=-dz/flat,rz=dx/flat;
+    const ux=-rz*fy,uy=flat/len,uz=rx*fy;
+    const co=cos(bank),si=sin(bank);
+    return function project(x,y,z,upstream=false){
+      // The lip occludes the pool until the camera clears it.
+      if(!upstream&&ez<-8&&ey>112&&z>-8&&y<112&&
+         (ey-y)*(-8-ez)>(ey-112)*(z-ez)){
+        project.depth=0;project.scale=0;return false;
+      }
+      x-=ex;y-=ey;z-=ez;
+      const d=x*fx+y*fy+z*fz;
+      project.depth=d;
+      if(d<=.45){project.scale=0;return false}
+      const a=(x*rx+z*rz),b=x*ux+y*uy+z*uz;
+      const k=focal/d;
+      project.x=cx+(co*a+si*b)*k;
+      project.y=cy+(si*a-co*b)*k;
+      project.scale=k;
+      return project.x>-80&&project.x<W+80&&project.y>-80&&project.y<H+80;
+    };
+  }
+  // The last few metres are seen through a burst of spray. At water
+  // level keep the nearest rings just above the surface of the pool.
+  function skimmingWater(view,time){
+    const land=smooth((time-12.68)/.78)*(1-smooth((time-13.88)/1.12));
+    if(land<=0)return;
+    const step=min(W,H)*.008;
+    seed=7682;
+    for(let i=0;i<3590*detail;i++){
+      const a=random()*2*PI,k=random(),d=1+16*k*k;
+      const x=-10.2+cos(a)*d,z=36+sin(a)*d;
+      const wave=sin(d*3.35-11*time+.65*cos(7*a))+.57*cos(4.3*d+4*time+a*11);
+      if(view(x,.39+.086*wave,z)){
+        markNear(i%3?12:2,wave>.88?7:3,.09+.14*k,(.48+.29*wave)*land,2);
+      }
+    }
+    function markNear(ch,tint,size,a,w){
+      glyph(ch,tint,view.x,view.y,clamp(view.scale*size,step,step*5),a*frameClearance(view.x,view.y),w);
+    }
+    const splash=exp(-(((time-13.42)/.337)**2));
+    glow(W*.48,H*.65,W*.86,H*.84,color.layers[3],splash*.48);
+    for(let i=0;i<1780*detail;i++){
+      const u=random(),v=random(),age=time-13.13-.33*v;
+      const speed=1+random()*3.28;
+      if(age<=0||age>1)continue;
+      const x=W*(.5+(u-.5)*(.87+age*2)),y=H*(.78-age*(speed-4.5*age)*.7);
+      glyph(i%7?0:4,i%3?7:3,x,y,step*(1.28+2*age+v),.86*(1-age)*land);
+    }
+  }
+  // The camera follows the lip, levels out under the spray, then banks
+  // back towards the cliff. Keys give seconds, position and velocity.
+  // Hermite interpolation keeps both position and velocity continuous.
+  function chaseView(t){
+    function path(keys){
+      if(t<=keys[0][0])return keys[0][1];
+      for(let j=1;j<keys.length;j++){
+        const [b,y,v]=keys[j];
+        if(t>b)continue;
+        const [a,x,u]=keys[j-1],h=b-a,s=(t-a)/h;
+        return mix(x,y,s*s*(3-2*s))+s*(1-s)*h*((1-s)*u-s*v);
+      }
+      return keys.at(-1)[1];
+    }
+    const x=path([[5.4,-1,0],[7.4,-7,-1],[9.4,-4.4,1],[11,-4.6,-1.7],
+      [13.45,-10.5,-1.4],[15,-9,0]]);
+    const y=path([[5.4,143,-6],[7.6,126,-7],[8.85,118,-6],
+      [11,88,-25],[13.04,10.6,-49],[13.42,1.18,0],[15,1.36,0]]);
+    const z=path([[5.4,-69,15],[7.5,-30,20],[8.65,-1.6,22],[9.5,10.6,8],
+      [11.7,24,5],[13.42,36,7.6],[15,41,0]]);
+    const pitch=path([[5.4,-.24,0],[7.4,-.45,-.20],[8.61,-1.18,-.52],
+      [9.67,-1.475,-.036],[11.98,-1.552,0],[12.68,-1.336,.66],
+      [13.42,-.057,.54],[14.21,.117,.132],[15,Math.atan2(3.64,Math.hypot(11,23)),0]]);
+    const yaw=path([[5.4,.04,0],[7.4,.065,0],[8.87,-.068,-.05],[11,-.084,.06],
+      [12.9,.064,.19],[13.45,.3,.95],[14.25,1.821,2],[15,Math.atan2(11,-23),0]]);
+    const roll=path([[5.4,0,0],[7.45,-.046,0],[9.74,.074,0],[12.3,-.076,0],
+      [13.21,.031,.14],[14.03,.162,0],[15,0,-.03168]]);
+    const turn=smooth((t-13.37)/1.63);
+    const f=mix(portrait?.59:.766,portrait?.662:.944,turn);
+    const cx=mix(portrait?.50:.543,portrait?.51:.674,turn);
+    const cy=mix(portrait?.577:.507,portrait?.659:.543,turn);
+    return camera(x,y,z,x+sin(yaw)*cos(pitch),y+sin(pitch),z+cos(yaw)*cos(pitch),
+      roll,f*H,W*cx,H*cy);
+  }
+  // Rise from the splash zone, looking up the gorge. The camera recedes
+  // monotonically, revealing the cliff rim last and holding the full drop.
+  function cascade(t){
+    const scale=min(W,H);
+    const pull=smooth((t-.25)/5.38),lift=smooth((t-.42)/5.44);
+    // After the five-second rise, keep the pool in view as the valley opens.
+    const away=smooth((t-5)/1.86),zoom=1-.91*away;
+    const px=scale*.007*zoom**.64/sqrt(detail);
+    const time=t+9+diveDuration;
+    const overhead=smooth((time-7.43)/1.31)*(1-smooth((time-12.64)/.68));
+    const view=t<0?chaseView(time):camera(-9+43*lift,1.36+92*lift,41+144*pull,
+      2-3*lift,5+54*smooth((t-.53)/3.32),18-15*pull,-.022*sin(t*1.44),
+      H*(portrait?.662:.944)*zoom,W*mix(portrait?.51:.674,.697,away),
+      H*mix(portrait?.659:.543,waterline-.023,away));
+    function mark(ch,tint,size,alpha,stretch=1){
+      const {x,y}=view;
+      glyph(ch,tint,x,y,size,alpha*frameClearance(x,y),stretch);
+    }
+    function mist(x,y,z,r,h,ink,alpha){
+      if(!view(x,y,z))return;
+      const k=min(view.scale,scale*.039);
+      glow(view.x,view.y,k*r,k*h,ink,alpha*frameClearance(view.x,view.y));
+    }
+    function pine(x,y,z,h){
+      if(!view(x,y,z)||view.scale*h<px*2||view.scale*h>H*.19)return;
+      const dx=view.x,dy=view.y,size=view.scale*h;
+      // A tree seen from above foreshortens along the projected trunk.
+      if(t<-.8&&view(x,y+h,z)){
+        const ax=view.x-dx,ay=view.y-dy;
+        for(let i=0;i<28;i++){
+          const v=i/27,r=size*.21*(1-v);
+          const px=dx+ax*v+r*sin(i*2.4),py=dy+ay*v+r*cos(i*2.4);
+          glyph(i%4?18:4,i%4?2:3,px,py,size*(.22-.08*v),(.29+.44*v)*frameClearance(px,py));
+        }
+        return;
+      }
+      const lean=sin(x*10)*.14;
+      for(let i=0;i<14;i++){
+        const v=i/14,a=dx+size*lean*v;
+        glyph(9,4,a,dy-size*v,size*.132,.76*frameClearance(a,dy-size*v));
+        if(i<4)continue;
+        const w=size*(1-v)*(.28+.12*cos(2*i+x));
+        for(let k=-3;k<=3;k++){
+          const b=a+w*k/3,c=dy-size*v+w*abs(k)*.12;
+          glyph(i%3?18:4,i%3?2:3,b,c,size*.155,.5*frameClearance(b,c));
+        }
+      }
+    }
+    // Downstream geography, visible on the approach and in the turn.
+    // Each shoulder has its own height and distance from the curved river.
+    if(t<0){
+      const opacity=sceneAlpha;
+      sceneAlpha*=smooth((time-5.4)/1.92)*(1-smooth((time-14.09)/.91));
+      const bed=z=>1+.26*(z-23)*sin(.042*(z-23))+.095*(z-23);
+      const radius=z=>9+13*exp(-(((z-24)/24)**2))+2*sin(z*.18);
+      // Join the foot, shoulder and rim of each rock face in world space.
+      // The camera can see the same bank both from overhead and edge on.
+      function canyon(side,z){
+        const wall=.51+.19*cos(z*.072+side)+.092*sin(z*.128-side)+.03*sin(z*.43);
+        const top=(14+63*wall)*(1+.34*smooth((z-61)/56));
+        const stone=radius(z)+2+8*wall;
+        return {z,wall,top,stone,centre:bed(z)};
+      }
+      function ledge(c,side,u){
+        const {z,wall,top,stone,centre}=c;
+        const width=u<0?radius(z):stone+u*(17+29*wall)+1.56*sin(u*9+z*.5);
+        view(centre+side*width,u<0?.51:.63+u*top,z);
+        return view.scale?[view.x,view.y]:null;
+      }
+      function rockFace(a,b,c,d,ink,opacity){
+        if(!a||!b||!c||!d)return;
+        ctx.fillStyle=ink;
+        ctx.globalAlpha=sceneAlpha*opacity;
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+        ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fill();
+      }
+      for(const side of [-1,1]){
+        let prev;
+        for(let i=0;i<=104;i++){
+          const c=canyon(side,192-i*2);
+          const edge=[-.04,0,.1,.32,.47,.69,.85,1].map(u=>ledge(c,side,u));
+          if(prev){
+            const streak=.5+.32*cos(i*1.1+side)+.18*sin(i*2.75);
+            for(let j=1;j<edge.length;j++){
+              const ink=j===1?color.layers[1]:mono?(j===7?'#373737':'#020202'):phase>.52?'#4D7875':j===7?'#1C4C71':'#030F22';
+              const shade=j===1?.04+streak*.09:(.14+.27*streak+.045*sin(j*7.5+i*.24))*(1-.63*smooth((j-4)/3));
+              rockFace(edge[j-1],prev[j-1],prev[j],edge[j],ink,shade);
+            }
+          }
+          prev=edge;
+        }
+      }
+      for(const side of [-1,1]){
+        seed=side>0?463:789;
+        for(let i=0;i<154*detail;i++){
+          const z=-14+206*i/(154*detail);
+          const {centre,wall,top,stone}=canyon(side,z);
+          for(let j=0;j<36;j++){
+            const u=random(),v=(j+random())/36;
+            const x=centre+side*(stone+v*(17+29*wall)+1.56*sin(v*9+z*.5));
+            if(!view(x,.4+v*top,z+1.4*u))continue;
+            const far=1-.72*smooth((z-73)/134);
+            const glow=j>33||j===0;
+            mark(glow?18:u>.7?10:9,glow?2:4,clamp(view.scale*2.3,px,5*px),
+              far*(glow?.68:.11+.38*u*wall));
+          }
+          pine(centre+side*stone,.61,z,1.8+random()*5);
+          pine(centre+side*(stone+17+29*wall),top-.49,z,1.4+random()*3.6);
+        }
+      }
+      // A foamy bowl below the drop with receding ripples that carry
+      // downstream. The low camera skims these ripples during the turn.
+      seed=670;
+      for(let i=0;i<10500*detail;i++){
+        const u=random()*2-1,k=random(),v=(random()+time*.087)%1;
+        const z=6+166*v*v,x=bed(z)+radius(z)*u;
+        const ring=Math.hypot(z-23,x-1);
+        const wave=sin(2.06*ring-9*t)+.44*sin(x*2.4+z*1.63-5*t);
+        if(!view(x,.41+.13*wave,z))continue;
+        const crest=wave>.82||abs(u)>.94;
+        const size=clamp(view.scale*(.22+.88*v+.34*k),px*.87,px*4.41);
+        mark(crest?4:k>.6?12:2,crest?7:k>.43?2:1,size,.54+.29*wave+.27*k,1.68);
+      }
+      // The impact rings show the scale of the drop from above.
+      seed=745;
+      for(let j=0;j<9;j++){
+        const age=(j/9+.28*time)%1;
+        for(let i=0;i<202*detail;i++){
+          const a=random()*PI,radius=3+age*(16+1.6*sin(4*a))+.61*random();
+          const x=1+cos(a)*radius*1.12,z=23+sin(a)*radius;
+          const bright=.23+.72*random();
+          if(!view(x,.71+.28*sin(a*13+time*3),z))continue;
+          mark(i%3?12:2,j%3?3:7,clamp(view.scale*.55,px,px*4),bright*(1-age),1.6);
+        }
+      }
+      // Stream banks and scattered rocks lead the camera right to the lip.
+      if(time<9.18){
+        seed=995;
+        for(let i=0;i<3110*detail;i++){
+          const d=56*random(),u=random(),k=random(),side=i%2?1:-1;
+          const x=-5+side*(8.5-.066*d+u*u*28)+3.6*sin(d*.17)*smooth(d/17);
+          if(view(x,112+.04*d+k*(.7+u*3.4),-8-d,true))
+            mark(u<.3?18:10,k>.67?3:1,clamp(view.scale*(.41+.54*k),px,px*4.5),.25+k*.43);
+          if(i%66===0)pine(x,112+.04*d,-8-d,1.2+4*u);
+        }
+      }
+      sceneAlpha=opacity;
+    }
+    // Deep stone ribs run down the gorge to the pool.
+    const alpha=sceneAlpha;
+    const facing=t>=0?1:smooth((time-13.88)/1.02);
+    sceneAlpha*=facing;
+    if(facing>0){
+      const stone=mono?'#000000':blend('#030D21','#184353',phase);
+      for(let i=-75;i<75;i++){
+        const a=1.84*i,side=min(1,abs(a+4)/35);
+        const top=110+side*(11+15*sin(.088*a+1.13)+7*cos(.186*a)+3*sin(a*.98));
+        const width=1.88+.66*sin(i*2.7);
+        const shade=(.21+.13*sin(i*.47)+.11*cos(i*1.56)+.099*sin(i*.19))*side;
+        const face=new Path2D();
+        let visible=true;
+        for(let j=0;j<=24;j++){
+          const v=(j<=12?j:24-j)/12,x=a+(j<=12?0:width)+v*3.2*sin(i*.07)+.58*cos(v*9+i);
+          const z=-17+v*29+side*(6+8*cos(a*.278)+3*sin(a*.8)+9*v);
+          view(x,top*(1-v),z);
+          if(!view.scale){visible=false;break}
+          face.lineTo(view.x,view.y);
+        }
+        if(!visible)continue;
+        face.closePath();
+        view(a,top*.63,-8);
+        const quiet=portrait?1:smooth((view.x/W-.19)/.3);
+        ctx.globalAlpha=sceneAlpha*max(0,shade)*quiet*.61;
+        ctx.fillStyle=stone;ctx.fill(face);
+      }
+      // The distant ridgeline moves slowly relative to the near rock faces.
+      // The dark central cleft keeps the spray in silhouette.
+      seed=991;
+      for(let layer=0;layer<2;layer++){
+        const n=Math.round((layer?232:105)*detail);
+        for(let i=0;i<n;i++){
+          const x=(i/n-.5)*(layer?238:420);
+          const crest=sin(.084*x+1)+.52*cos(.195*x)+.17*sin(.84*x)+.09*sin(x*1.96);
+          const height=layer?112+min(1,abs(x+4)/26)*(20*crest+2)+2*random():107+24*crest+random()*3;
+          const rock=.47+.19*cos(.54*x)+.22*sin(.92*x)+.19*sin(3.5*x);
+          if(layer&&abs(x+5)>16&&sin(x*.19)*cos(x*.51)>.55){
+            pine(x,height-1,-16,1.7+3.8*rock);
+          }
+          const cols=layer?52:17;
+          for(let j=0;j<cols;j++){
+            const k=random(),r=random(),v=(j+k*.8)/cols;
+            if(j>2&&k<.22*pull+.55*away)continue;
+            const y=height*(1-v);
+            const bank=min(1,abs(x-.1*(70-y))/38);
+            const z=layer?-16+26*v+bank*(9+17*sin(.18*x)+5*sin(.61*x)+14*v)+r*2:-122+30*crest;
+            if(!view(x+2.6*sin(v*6+x*.035)+r,y,z))continue;
+            const near=layer?1:.39,edge=j<2;
+            const light=(edge?.63:.09+rock*r*.55)*near*(layer?.36+.75*bank:1-v);
+            mark(edge?18:k>.7?9:r>.58?10:1,edge?2:layer?4:0,clamp(view.scale*(layer?2.45:4),px,5*px),light);
+          }
+        }
+      }
+      // The uneven rim and the forest below give the drop its scale. Trees
+      // follow the ridge and gather at the edge of the pool.
+      for(const [x,y,z,w] of [[-5,112,-8,24],[1,1,23,37]]){
+        for(let i=0;i<134*detail;i++){
+          const u=random()*2-1,xx=x+w*u,yy=y+u*u*(2+1.5*sin(xx*.7)),zz=z+2*cos(xx*.51);
+          for(let j=0;j<13;j++){
+            const k=random();
+            if(view(xx,yy-j*.88+k,zz-j*.6+1.2*k))mark(j<2?18:9,j<2?2:1,clamp(view.scale*1.52,px,px*4),(.88-.048*j)*(.22+.58*k));
+          }
+        }
+        for(const side of [-1,1])for(let i=0;i<6;i++){
+          const xx=x+side*w*(.49+random()*.47);
+          pine(xx,y+1.52,z+2*cos(xx*.51),1.7+random()*3.6);
+        }
+      }
+      for(let i=0;i<7;i++){
+        const y=26+i*13;
+        mist(28*sin(i*13+.22*t),y,15,56,6,color.sky,.44);
+      }
+
+    }
+    sceneAlpha=alpha;
+    if(time<8.99)channel(time,false,{head:view});
+    if(time<=7.53)return;
+    sceneAlpha*=smooth((time-7.53)/1.18);
+    // A deep curtain of water overtops the granite rim. The same parcel
+    // age drives the translucent sheet, the foamy ridges and their shadows.
+    const g=9.81,duration=sqrt(2*111/g);
+    const crest=16.8;
+    const rimRipple=.26+.74*smooth((time-8.61)/1.74);
+    function plunge(u,q,scatter,depth){
+      const issued=t-q*duration,spread=q*q*q;
+      const jet=sin(u*29+.68*sin(issued*2.1))+.62*cos(u*55+issued*2.8);
+      const gust=sin(4*q-1.32*t+jet*.61);
+      const x=-5+u*(crest+4*q+10*spread)+q*(.85+1.55*jet)
+        +spread*(5+3.3*gust+scatter*12.4);
+      const y=112-111*q*q+.22*cos(13*u+9*q+issued*3);
+      const z=-8+31*q+rimRipple*(cos(26*u)*1.23+jet*.93)+depth*(1.65+spread*5.4);
+      return view(x,y,z);
+    }
+    const ribbons=42;
+    view(1,.75,23);
+    const bottom=view.scale?max(1,view.y):H;
+    function sheet(ink){
+      const down=1-smooth((time-12.7)/.66);
+      const gradient=ctx.createLinearGradient(0,1.25*H*down,0,bottom);
+      gradient.addColorStop(portrait?.30:.09,ink+'00');
+      gradient.addColorStop(portrait?.56:.38,ink);
+      gradient.addColorStop(.79,ink);
+      gradient.addColorStop(1,ink+'00');
+      return gradient;
+    }
+    const curtain=sheet(color.layers[3]),deep=sheet(mono?'#585858':color.glyphs?'#6D9EC3':phase>.5?'#12535B':'#32ADCA');
+    for(let i=0;i<ribbons;i++){
+      const u=i/ribbons-.5;
+      ctx.beginPath();
+      // Clip near the eye while flying along the sheet. Both edges of
+      // each ribbon use the same visible interval.
+      let from=-1,to=-1;
+      for(let j=0;j<=48;j++){
+        plunge(u,j/48,.24*sin(i),-.37);
+        if(!view.scale)continue;
+        if(from<0)from=j;
+        to=j;
+        ctx.lineTo(view.x,view.y);
+      }
+      if(from<0)continue;
+      for(let j=to;j>=from;j--){
+        plunge(u+1.36/ribbons,j/48,.24*sin(i),-.37);
+        if(view.scale)ctx.lineTo(view.x,view.y);
+      }
+      ctx.closePath();
+      ctx.fillStyle=i%5<2?deep:curtain;
+      ctx.globalAlpha=sceneAlpha*(i%5<2?.49:1)*(.18+.092*cos(27*u+sin(t*1.4))+.064*sin(65*u));
+      ctx.fill();
+    }
+    const threads=Math.ceil(155*detail);
+    // Distant strands converge into the same pixels as the camera pulls
+    // away. Thin them progressively while keeping their trajectories stable.
+    // From above, thousands of distal flecks would project onto the
+    // same pixels in the pool. Concentrate detail close to the rider.
+    const density=1-.46*pull-.28*away-.44*overhead;
+    for(let i=0;i<threads;i++){
+      if(i*.618034%1>density)continue;
+      seed=402+Math.imul(i,128357);
+      const u=(i+random())/threads-.5,offset=random();
+      const flow=.81+.23*sin(u*29)+.18*cos(u*52);
+      for(let j=0;j<122;j++){
+        const q=(offset+j/122+t/duration+3)%1,r=random(),k=random();
+        if(!plunge(u,q,k-.5,r-.5))continue;
+        const spray=q*q*q,issued=t-q*duration;
+        const foam=.51+.26*sin(13*issued+9*u)+.23*cos(6.7*issued-26*u);
+        const size=clamp(view.scale*(.27+.88*q)*(.88+.59*k)/sqrt(detail),px*(1.11+.18*pull+.28*overhead),px*(5.2-1.51*overhead));
+        const tint=r+.36*foam>.64?7:r>.24?3:2;
+        const a=flow*(.42+.64*r+.48*foam)*(1-.19*spray);
+        const sx=view.x,sy=view.y;
+        const opacity=a*frameClearance(sx,sy)*(1-.65*away);
+        if(k>.28+.25*spray+.38*pull+.21*overhead&&q>.011&&plunge(u,q-.0105,k-.5,r-.5)){
+          const dx=sx-view.x,dy=sy-view.y;
+          const ch=abs(dx)<abs(dy)*.46?9:dx*dy>0?10:8;
+          glyph(ch,tint,sx,sy,size,opacity,.94);
+          glyph(ch,tint,sx-.53*dx,sy-.53*dy,size,opacity*.66,.89);
+        }else glyph(q<.033||foam>.84?4:r>.22+.41*spray?9:1,tint,sx,sy,size,opacity);
+      }
+    }
+    // Aerated water peels off the edges in veils. The pool throws the
+    // outer spray up and away from the denser centre of the torrent.
+    seed=427;
+    for(let i=0;i<3550*detail*density;i++){
+      const q=(random()+.27*t+3)%1,r=random(),u=random()-.5;
+      const wind=sin(3.1*q-1.38*t+u*4);
+      const x=-3+u*20+(r*16+6*wind+29*u)*q*q;
+      if(view(x,95-96*q+u*5,8+q*17+u*5)){
+        const a=.82*sin(PI*q)*(.31+r);
+        mark(r>.39?1:9,r>.64?7:3,clamp(view.scale*(.5+1.16*r),px,px*4.6),a);
+      }
+    }
+    seed=852;
+    for(let i=0;i<56;i++){
+      const v=(random()+.18*t+2)%1,u=random()-.5;
+      const x=1+u*(24+39*v)+11*v+2*sin(i+.55*t);
+      mist(x,1.5+v*(14+random()*22),23+u*15,10+12*v,7+8*v,color.layers[3],.119*(1-v));
+    }
+    for(let i=0;i<5370*detail*density;i++){
+      const k=random(),r=random(),v=3+12*k,period=2*v/g;
+      const age=((t+random()*3.3)%period+period)%period;
+      const x=1+(r-.5)*(29+age*15),y=1+age*(v-g*age*.5);
+      if(view(x,y,23+5*age*random())){
+        mark(i%5?0:5,k>.48?7:3,clamp(view.scale*(.16+.29*r),px,px*4.2),.94*(1-age*g/(2*v)));
+      }
+    }
+    // Pool and run-off, visible both from water level and from the air.
+    seed=1234;
+    for(let i=0;i<4400*detail*(1-.90*pull-.91*overhead);i++){
+      const u=random()-.5,v=(random()+.19*t+2)%1,k=random();
+      const ripple=sin(66*v+u*4-9*t)+.6*cos(38*v+u*14);
+      const x=1+u*(38+v*34)-10*sin(5*v)*v;
+      if(view(x,.42+.16*ripple,23+67*v)){
+        mark(i%6?2:12,k>.72?7:2,clamp(view.scale*(.28+.86*v),px,px*4.6),(.74+.27*ripple)*(1-v)*(1-.92*smooth((t-3.95)/1.37)),1.63);
+      }
+    }
+    for(let i=0;i<11;i++){
+      const x=48*sin(i*7+t*.21),y=16+9*i+sin(i*3+t)*2;
+      mist(x,y,36,32,3.6,color.layers[3],.079*pull);
+    }
+    sceneAlpha=alpha;
+    if(t<0)skimmingWater(view,time);
+    view(1,.72,23);
+    return {u:view.x/W,y:view.y,half:14.5*view.scale/W};
+  }
+
+  // Integrate two one-second smoothstep ramps. Camera, swell, board and
+  // spray share a clock that runs at 1/3 speed through the heart of the tube.
+  function surfTime(age){
+    // Spend the extra half second on the approach. Match speed at both
+    // ends so the five seconds at 1/3 speed stay exactly as before.
+    age-=surfLead*smooth(age/(1.65+surfLead));
+    const ramp=x=>x<=0?0:x>=1?x-.5:x*x*x*(1-.5*x);
+    return age-2/3*(ramp(age-1.65)-ramp(age-7.65));
+  }
+  // World z increases downstream. The broad S bend straightens towards
+  // the bar. Both the water and the two shores use this same cross section.
+  function courseX(z){
+    const bend=smooth((-z-14)/41);
+    return -5.96+bend*(11.2*sin((z+16)*.107)+2.9*sin((z+22)*.18));
+  }
+  function bankWidth(z){
+    return 8.1+1.07*cos(z*.172)+.43*sin(z*.54)+1.7*smooth((z+52)/38)
+      +8.6*smooth((z+8)/16);
+  }
+  // Fly along the bend and flatten the descent before the first swell.
+  // The same projection carries the sandbars, the surface and the barrel.
+  function ocean(age,dt,pool){
+    const t=surfTime(age);
+    const alpha=sceneAlpha,release=smooth((t-4.89)/1.11);
+    const opening=smooth((age+5.84)/1.24),rise=smooth((age+2.63)/2.73);
+    if(release>0){
+      sceneAlpha=alpha*release;sea(state.elapsed,dt,0);
+      if(release===1)return;
+    }
+    sceneAlpha=alpha*(1-release);
+    const scale=min(W,H),px=scale*.007/sqrt(detail);
+    const enter=smooth((t-.37)/2.34),exit=smooth((t-3.73)/1.13),inside=enter*(1-exit);
+    const upstream=max(0,-t),altitude=2.06*max(0,upstream-.25)**2;
+    const travel=7.6*t-8.8*(1-smooth((t-.79)/1.96))-2.45*upstream**2;
+    const front=15.2,back=36.1,air=smooth((upstream-.24)/2.04);
+    // A high camera anticipates bends. Average a longer stretch of
+    // river at altitude, then narrow the track to the board at sea level.
+    const radius=(5.7+9.2*smooth((upstream-1.78)/2.78))*air;
+    function flightLine(z){
+      if(!radius)return courseX(z);
+      return (6*courseX(z)+4*(courseX(z-radius)+courseX(z+radius))
+        +courseX(z-2*radius)+courseX(z+2*radius))/16;
+    }
+    const ex=flightLine(travel+4.5)+6.13*inside+.46*sin(3.1*t)*(1-air);
+    const ey=1.17+altitude+(.14*sin(4.6*t)+.046*sin(13*t))*(1-air);
+    const yaw=Math.atan2(flightLine(travel+27)-ex,41)*air;
+    const pitch=Math.atan2(altitude,15+4.7*upstream);
+    const focal=scale*(portrait?.864*(1+.37*air):.88);
+    const roll=mix(.102*sin(t*2.43)-.062*sin(t*5.42)*inside,.085*sin(1.74*t+.62),air);
+    const cx=W*mix((portrait?.445:.512)+(portrait?.112:.035)*inside+.033*sin(t*3.1),portrait?.51:.574,air);
+    const cy=H*mix((portrait?.687:.624)+.028*sin(t*3.3)+.053*(1-smooth((t-1)/.8)),portrait?.64:.55,air);
+    const co=cos(roll),si=sin(roll),sy=sin(yaw),cyaw=cos(yaw),sp=sin(pitch),cp=cos(pitch);
+    let X,Y,K;
+    function project(x,y,d){
+      const dx=x-ex,along=dx*sy+d*cyaw,depth=along*cp+(ey-y)*sp;
+      const a=dx*cyaw-d*sy,b=(ey-y)*cp-along*sp;
+      K=focal/max(.44,depth);
+      X=cx+(a*co-b*si)*K;Y=cy+(b*co+a*si)*K;
+      return depth>.44&&X>-48&&X<W+48&&Y>-48&&Y<H+48;
+    }
+    function ink(ch,tint,size,a,stretch=1){
+      glyph(ch,tint,X,Y,clamp(K*size,px*.67,px*5.46),a*frameClearance(X,Y),stretch);
+    }
+    // Fixed ridges and foreshortened pines give a height cue. Rock
+    // shelves break into two low spits on the last turn towards the sea.
+    function banks(){
+      const base=sceneAlpha;
+      sceneAlpha*=opening;
+      const coast=1-smooth((age+.51)/.85);
+      sceneAlpha*=coast;
+      for(const side of [-1,1]){
+        // Sloping granite and gravel shelves with a ragged treeline.
+        const rim=side===1?6:2;
+        function ground(z,off){
+          const foothill=smooth((rim-z)/13);
+          const steep=smooth((off-.9)/24)*smooth((-z+11)/38);
+          const rock=9.8+3.92*sin(.131*z+side+.15*off)+2.3*cos(.36*z-.23*off)+1.09*sin(.67*z+.35*off);
+          return foothill*(.07+1.25*smooth(off/4.3)+rock*steep);
+        }
+        for(let j=0;j<460;j++){
+          const z=rim-j*.385,d=z-travel;
+          if(d< -3||d>139)continue;
+          seed=837+Math.imul(j,4427)+side;
+          const half=bankWidth(z),bank=courseX(z)+side*half;
+          const land=smooth((rim-z)/6.6),cliff=smooth((rim-z-2)/22);
+          const dist=1-smooth((d-44)/88);
+          for(let i=0;i<10;i++){
+            const gravel=random(),u=random(),h=random();
+            if(project(bank+side*(u-.22)*1.21,.07+h*.21,d+gravel*.44))
+              ink(i%3?2:4,i%4?3:7,.21+u*.26,land*dist*(.34+.54*h),1.45);
+          }
+          for(let k=0;k<40;k++){
+            const f=(k+random())/40,off=f*f*56,h=random(),v=random();
+            const x=bank+side*(off+.27*cos(.78*z+f*6));
+            const y=ground(z,off)+land*v*.44;
+            if(!project(x,y,d+.48*h))continue;
+            const edge=off<1.12;
+            ink(edge?4:k%4?0:18,edge?2:k%3?0:1,.34+.81*v+.16*f,
+              (.41+.53*v+.15*edge)*(1-.58*f)*land*dist,1.24);
+          }
+          if(cliff<.02)continue;
+          for(let i=0;i<3;i++){
+            const offset=1.37+random()**1.43*18,x=bank+side*offset,y=ground(z,offset);
+            const h=(1.22+random()**2*3.56)*cliff,tilt=random()-.5;
+            if(!project(x,y+h*.42,d)||K*h<px*.86)continue;
+            const a=dist*cliff*(.79+.2*tilt)*(1-smooth((K*h/scale-.22)/.29));
+            for(let q=0;q<18;q++){
+              const u=q/18,v=h*(1-u)*.27;
+              if(project(x+v*sin(q*2.41)+tilt*u*.39,y+u*h,d+v*cos(q*2.41)))
+                ink(q%3?18:9,q%4?1:3,.17+h*.123,a);
+            }
+          }
+        }
+      }
+      // Follow the boat round the last bend, then skim under the gulls.
+      const z=-48+1.05*(age+4),x=courseX(z)-4.22;
+      const shoreAlpha=sceneAlpha;
+      if(project(x,.15,z-travel)){
+        const h=K*4.28;
+        sceneAlpha*=1-smooth((h/scale-.22)/.17);
+        sail(X,Y,h,t);
+      }
+      sceneAlpha=shoreAlpha;
+      for(let i=0;i<6;i++){
+        const d=-15+1.84*i-travel-1.4*(age+2.6);
+        const x=-7.1+3.64*(age+3)+i*1.92,y=5.37+.76*sin(i*34+t);
+        if(!project(x,y,d))continue;
+        const a=(1-smooth((d-42)/53))*smooth((d-3)/6);
+        const lift=.19+.41*sin(5*t+11*i);
+        for(const side of [-1,1])for(let j=0;j<=8;j++){
+          const u=j/8;
+          if(project(x+.92*side*u,y+u*lift+.21*sin(PI*u),d+.28*u))
+            ink(j?2:4,7,.139,a);
+        }
+      }
+      sceneAlpha=base;
+    }
+    // The crest is already offshore when the headlands part. Its position
+    // and that of the foam underneath it follow the same camera.
+    const horizon=cy-focal*sp/cp;
+    const base=sceneAlpha;
+    sceneAlpha*=opening*smooth((age+3.36)/2.37);
+    if(sceneAlpha>.001){
+      glow(cx,horizon-H*.057,scale*.61,scale*.51,color.layers[3],.28+inside*.36);
+      glow(cx,horizon,scale*.31,scale*.082,color.hot,.33*(1-phase));
+      seed=1571;
+      for(let i=0;i<2900*detail;i++){
+        const u=random()-.5,r=random(),k=random();
+        const d=89+13*r-travel,x=u*d*W/focal*1.4;
+        const ridge=1.8+1.22*sin(.113*x-t*1.67)+.67*sin(.26*x-.86*t)+.24*cos(x*.92-t*4);
+        if(project(x,(ridge+.42*k)*(1-r*r),d)){
+          ink(r<.27?4:12,r<.17?7:2,.42+.68*k,(.18+.39*k)*(1-r),1.6);
+        }
+      }
+    }
+    sceneAlpha=base;
+    if(opening>0&&age<.34)banks();
+    // A continuous depth field carries the strokes past the banks and
+    // under the rider. The last of the river fans out beyond the spits.
+    const point={};
+    function surfaceSample(across,v,k){
+      const d=1.34+(48+altitude*2.32)*(1-v),z=d+travel;
+      const seaMix=smooth((z+15)/12);
+      const shore=seaMix<1||air&&z<11;
+      const mid=shore?courseX(z):ex,half=shore?bankWidth(z):0;
+      const river=mid+across*half;
+      const x=mix(river,across*d*W/focal*.705+ex,seaMix);
+      const chop=sin(d*1.52+travel*1.26+x*.86)+.55*sin(d*3.86+x*2.76+travel*3.1);
+      const y=(.12*chop+.22*sin(.41*d+.68*x-2.83*t))*(.28+.72*seaMix);
+      project(x,y,d);
+      point.x=X;point.y=Y;
+      point.ch=k>.73?12:2;
+      const glint=abs(across+.4*sin(z*.37-2*t))<.16&&k>.52;
+      point.tint=seaMix<.5?(glint?5:chop>.74?3:k>.52?2:1):
+        abs(X-cx)<W*.117&&k>.56?5:chop>.62?3:1;
+      point.size=clamp(K*(.058+.11*k)*(1+(1-seaMix)*(.6+.117*altitude)),px*.67,px*5.46);
+      const fog=1-.87*air*smooth((d-42)/69);
+      const afloat=air&&z<11?1-air*seaMix*smooth((abs(x-mid)-half)/3)*(1-smooth(z/11)):1;
+      point.alpha=(.47+.28*chop)*(.56+.57*k)*(1+(1-seaMix)*.44)*fog*afloat;
+      point.stretch=1.59+k;
+      return point;
+    }
+    if(opening<1){
+      channel(state.elapsed-diveDuration,true,{pool,opening,surfaceSample});
+    }else{
+      seed=752;
+      const advance=max(0,travel+8.8)/48;
+      const riverPhase=(min(state.elapsed,waterAt.sea)-diveDuration)*.134;
+      for(let i=0;i<11000*detail;i++){
+        const across=random()*2-1,k=random();
+        const v=(random()+riverPhase*(1-.23*across**2)+advance)%1;
+        const p=surfaceSample(across,v,k);
+        if(X>=-48&&X<W+48&&Y>-48&&Y<H+48)
+          glyph(p.ch,p.tint,X,Y,p.size,p.alpha*frameClearance(X,Y),p.stretch);
+      }
+    }
+    if(rise===0){sceneAlpha=alpha;return}
+    sceneAlpha=base*rise;
+    // A distant crest needs fewer individual flecks. Give each layer
+    // its own seed so denser spray arrives without shifting other layers.
+    const foamDetail=detail*(.22+.78*smooth((t-.18)/1.69));
+    // The cross-section is open at the trough. The back leans in, the lip
+    // turns past vertical, and the last section peels away into open water.
+    function surfacePoint(z,s,ripple){
+      const d=z-travel;
+      const shoulder=1-smooth((z-front)/6.2);
+      const wrap=(1-shoulder)*(1-smooth((z-back+1.18)/4.2));
+      const swell=1-smooth((z-back+.58)/4.18);
+      const radius=4.72+.33*sin(z*.58-1.43*t)+.135*cos(z*1.43+t*2.36);
+      const theta=s*(4.43+.64*wrap-.39*shoulder+.116*sin(1.31*z-3.27*t));
+      const x=.76*sin(.463*z+t*.64)+radius*(sin(theta)-.31*(1-s)**4)
+        +1.33*(1-wrap)+1.75*(1-swell)+ripple*cos(theta)
+        +shoulder*18*(1-smooth((s-.19)/.68));
+      const y=(radius*.965*(1-cos(theta))+.09*sin(z*2.66-2*t)+ripple*sin(theta))*swell*rise;
+      return project(x,y,d);
+    }
+    // Layers of indigo, turquoise and ivory follow the curve of the wave.
+    const start=max(front,travel+1.08),end=back+3.6;
+    if(start<end){
+      const strips=128,segments=64;
+      const left=new Float32Array((segments+1)*2),right=new Float32Array(left.length);
+      // Light crosses the thinnest part of the lip. The deeper face
+      // filters out the warm highlights as it curls towards the rider.
+      const colors=mono?['#000000','#161616','#B8B8B8','#FFFFFF']:color.glyphs?['#102C86','#1058A7','#15D3AD','#FFF8DB']:
+        phase>.52?['#669996','#277782','#184852','#123348']:['#0B3C83','#087DAD','#23D3CD','#D9FFF2'];
+      const transmittance=Array.from({length:40},(_,i)=>{
+        const s=i/39,clear=smooth((s-.27)/.71),rim=smooth((s-.88)/.12);
+        const gradient=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*.84);
+        gradient.addColorStop(0,blend(colors[2],colors[3],.07+rim*.93));
+        gradient.addColorStop(.38,blend(blend(colors[0],colors[2],.26+.62*clear),colors[3],rim));
+        gradient.addColorStop(1,blend(blend(colors[0],colors[1],clear),colors[3],rim));
+        return gradient;
+      });
+      const d0=start-travel,ratio=(end-travel)/d0;
+      const depths=new Float32Array(segments+1);
+      for(let j=0;j<=segments;j++)depths[j]=travel+d0*ratio**(1-(1-j/segments)**1.52);
+      for(let i=0;i<=strips;i++){
+        const s=i/strips,row=i%2?right:left,prev=i%2?left:right;
+        for(let j=0;j<=segments;j++){
+          const z=depths[j];
+          surfacePoint(z,s,.061*sin(s*44+z*1.84-t*4.25));
+          row[j*2]=X;row[j*2+1]=Y;
+        }
+        if(!i)continue;
+        const stream=s-.14*t;
+        const level=sin(stream*73)+.63*cos(stream*183)+.36*sin(stream*417);
+        const clear=smooth((s-.34)/.6);
+        ctx.beginPath();ctx.moveTo(row[0],row[1]);
+        for(let j=1;j<=segments;j++)ctx.lineTo(row[j*2],row[j*2+1]);
+        for(let j=segments;j>=0;j--)ctx.lineTo(prev[j*2],prev[j*2+1]);
+        ctx.closePath();
+        const shine=mono?.29+.122*level+.134*clear+.078*inside:.28+.069*level+.095*clear+.086*inside;
+        ctx.globalAlpha=sceneAlpha*max(0,shine)*smooth(s/.19);
+        ctx.fillStyle=transmittance[Math.round(s*(transmittance.length-1))];
+        ctx.fill();
+      }
+      seed=1826;
+      // Streaks are attached to the moving water, giving close spray much
+      // higher angular velocity than the braided crests at the exit.
+      for(let i=0;i<13200*foamDetail;i++){
+        const z=front+(end-front)*random(),q=random(),k=random(),j=random();
+        if(z<start)continue;
+        const s=(q+.145*t+.024*sin(z*.91+t*1.73)+3)%1;
+        const line=sin(49*s-6.7*t+.39*z)+.67*cos(112*s-15*t+1.29*z);
+        if(!surfacePoint(z,s,.061*line+.07*j))continue;
+        const ch=s>.88?k>.7?5:4:s<.24?12:j>.55?8:2;
+        const light=(.44+.22*line+.31*k+.21*s)*smooth(s/.1);
+        ink(ch,s>.9?7:line>.66?3:k>.56?2:4,.052+.137*j,light,1.26);
+      }
+      // Thin foam veins fork and rejoin as the face rolls overhead.
+      // Fast near points and distant threads share the same wave coordinates.
+      seed=388;
+      ctx.save();ctx.lineJoin='round';
+      for(let i=0;i<Math.ceil(312*foamDetail);i++){
+        const base=front+(end-front)*random(),v=random(),k=random();
+        const offset=(v+.14*t+3)%1,length=.03+.092*k,drift=.83*cos(i*2.4);
+        if(base<start-1.8)continue;
+        for(let fork=0;fork<2;fork++){
+          ctx.beginPath();
+          let pen=false,lum=0,dx,dy;
+          for(let j=0;j<=17;j++){
+            const u=j/17,s=offset+u*length;
+            const z=base+drift*u+.105*sin(47*s+v*5-5*t)
+              +fork*.21*sin(PI*u)*(.72+.28*sin(11*u+i));
+            if(z<start||z>end||s>1||!surfacePoint(z,s,.031*cos(72*s+z-t*6))){pen=false;continue}
+            if(pen)ctx.quadraticCurveTo(dx,dy,(X+dx)/2,(Y+dy)/2);else ctx.moveTo(X,Y);
+            dx=X;dy=Y;
+            pen=true;
+            const a=sin(PI*u)*(.65+.34*sin(s*105-t*13+base))*frameClearance(X,Y)*smooth(s/.24);
+            lum=max(lum,a);
+            if(j%2===0)glyph(j%6?1:4,k>.61?7:3,X,Y,clamp(K*.14,px*.94,px*2.9),a*.97);
+          }
+          if(lum>.02){
+            ctx.strokeStyle=colors[k>.63?3:2];
+            ctx.lineWidth=px*(.086+.19*k);
+            ctx.globalAlpha=sceneAlpha*lum*(fork?.15:.30)*(mono?1.94:1);ctx.stroke();
+          }
+        }
+      }
+      // Fine streams of reflected light lace the roof between foam patches.
+      seed=9076;
+      for(let i=0;i<162*foamDetail;i++){
+        const z0=back+3-12*random(),k=random(),v=random();
+        const life=(v+.27*t+3)%1,s0=.4+.58*life;
+        if(z0<start-1)continue;
+        let pen=false,visible=0;
+        ctx.beginPath();
+        for(let m=0;m<=20;m++){
+          const u=m/20,s=s0+.052*u+sin(z0+t*2.7+u*6)*.004;
+          const z=z0+u*(.8+2.5*k);
+          if(z<=start||z>=end||s>1||!surfacePoint(z,s,-.037)){pen=false;continue}
+          if(pen)ctx.lineTo(X,Y);else ctx.moveTo(X,Y);
+          pen=true;visible=max(visible,frameClearance(X,Y));
+          if(m%3===0)ink(m%9?0:4,k>.83?7:3,.098+.051*k,.72*sin(PI*u));
+        }
+        ctx.strokeStyle=colors[k>.36?3:2];
+        ctx.lineWidth=px*(.09+.22*k);
+        ctx.globalAlpha=sceneAlpha*visible*(.084+.124*k)*sin(PI*life)*(mono?2.1:1);ctx.stroke();
+      }
+      ctx.restore();
+      // Where the wall meets the trough, froth spreads towards the rider.
+      seed=9070;
+      for(let i=0;i<1060*foamDetail;i++){
+        const k=random(),u=random(),life=(random()+t*.91+3)%1;
+        const z=end-.55*k-1.3*life;
+        if(z<start)continue;
+        surfacePoint(z,.12+.68*u,.04*k);
+        X+=K*(.48+1.27*life)*sin(13*u+4*t+5*k);
+        Y+=K*(.73*life*life-.61*life*k);
+        ink(i%4?0:4,k>.61?7:3,.088+.105*k,.78*(1-life));
+      }
+      // A ragged, hooked white crest. Smaller foam fingers peel off its
+      // outer edge before falling towards the trough.
+      const tufts=Math.round(328*sqrt(detail));
+      for(let i=0;i<tufts;i++){
+        const z=front+(back+2.8-front)*i/tufts;
+        if((i*.618034%1)>.46+.54*enter)continue;
+        if(z<start)continue;
+        const w=.12+.12*sin(2.6*z-3.7*t),curvature=.23+.19*cos(5.13*z+2*t);
+        seed=Math.imul(4130131,i)+13008;
+        const n=7+floor(14*random());
+        for(let j=0;j<n;j++){
+          const s=j/n,k=random(),r=random();
+          surfacePoint(z,1-.056*k-.027*s,.15*r);
+          const length=(.43+w+curvature)*K;
+          X-=length*(.42*sqrt(s)+.54*sin(s*2.91));
+          Y+=length*(s*s-.21*sin(5*s));
+          ink(j%5?4:18,r>.29?7:3,.113+.069*k,.97-s*.32);
+        }
+      }
+      // Overlapping, hooked plumes along the lip. The forks are finer
+      // and travel further downwind than the thicker central stem.
+      for(let i=0;i<55;i++){
+        if((i*.618034%1)>.34+.66*enter)continue;
+        const z=front+.425*i+.15*sin(i*5);
+        if(z<start||z>back+1.4)continue;
+        surfacePoint(z,1,0);
+        const bx=X,by=Y;
+        if(bx<-.14*W||bx>1.12*W||by<-.2*H||by>H)continue;
+        const size=rise*min(.184*scale,K*(1.28+1.46*(1-smooth((z-front)/3.28))+.62*sin(3.72*i+1.62*t)+.47*cos(i*7+3*t)));
+        const curl=sin(4*i+t*2.66);
+        for(let f=-1;f<=1;f++){
+          for(let j=0;j<19;j++){
+            const u=j/18,r=smooth((u-.31)/.69);
+            X=bx-size*((1.1+.28*curl)*sin(u*(2.21+.46*curl))+f*.28*r);
+            Y=by+size*((1.44+.26*curl)*u*u-.91*u+.28*f*r);
+            const a=frameClearance(X,Y);
+            glyph(j>15?0:j%4?5:18,i%3?7:3,X,Y,max(px*.79,size*(.24-.17*u)),.96*a);
+          }
+        }
+      }
+      seed=4579;
+      // Curled entrance rim seen side-on as the board approaches.
+      for(let i=0;i<2600*foamDetail;i++){
+        const z=front+random()**2*2.25,s=.5+.5*random(),q=random();
+        if(z<start||!surfacePoint(z,s,.12*sin(41*s+t*5)+q*.21))continue;
+        ink(q>.68?5:4,s>.34||q>.67?7:3,.11+.13*q,.34+.64*s);
+      }
+      // The falling lip breaks into separated showers, pulled down by gravity.
+      seed=7046;
+      for(let i=0;i<5030*foamDetail;i++){
+        const z=front+random()*(back-front),life=(random()+t*.95+3)%1,k=random();
+        if(z<start)continue;
+        surfacePoint(z,1,.19*k);
+        X-=K*(.12+life*(2.27-2.96*k));
+        Y+=K*(6.8*life*life-life*1.36);
+        ink(k>.91?5:0,k>.66?7:3,.051+.144*k,(1-life)*.91);
+      }
+      // The crest thickens as the curtain collapses at the far end.
+      // Mist and torn threads of foam drift out of the opening.
+      seed=7534;
+      for(let i=0;i<Math.ceil(3300*foamDetail);i++){
+        const z=back-2.4+5.9*random(),u=random(),v=(random()+t*.97+3)%1;
+        if(z<start)continue;
+        surfacePoint(z,1-u*u*.18,.12*sin(7*z-6*t));
+        X+=K*((u-.5)*(.76+1.95*v)-.58*v);
+        Y+=K*(2.1*v*v-.61*v+.29*sin(3.4*z+t*5.2));
+        if(Y>cy+K*ey+(X-cx)*si)continue;
+        ink(v>.55?0:u>.42?4:5,u>.39?7:3,.05+.134*u,(1-v)*(.46+.42*u));
+      }
+      // A spray arc from the outside rail passes close to the rider.
+      seed=584;
+      for(let i=0;i<Math.ceil(1150*foamDetail);i++){
+        const u=(random()+.88*t+3)%1,k=random(),v=random(),d=8.5-7.6*u;
+        const x=ex-(5.7-4.4*u)*(.56+.87*k);
+        const y=.52+u*(7.4+2.8*v-6.31*u)+.37*sin(7.4*t+v*3.8);
+        if(project(x,y,d)){
+          const light=inside*sin(PI*u)*(.34+.58*v);
+          ink(v>.91?5:k>.78?1:0,k>.31?7:3,.021+.072*v*v,light);
+        }
+      }
+    }
+    // Ballistic droplets skim past the lens. The illuminated lower rim
+    // grows with perspective as the bead approaches the viewer.
+    if(inside>.02){
+      ctx.save();
+      seed=641;
+      for(let i=0;i<106;i++){
+        const u=(random()+.86*t+3)%1,v=random(),k=random();
+        const d=8.8-7.91*u,side=i%3===0?1:-1;
+        const x=ex+side*(.45+3.75*v-1.6*u),y=.15+u*(5.7+4.8*k-6.2*u);
+        if(!project(x,y,d))continue;
+        const light=inside*sin(PI*u)*frameClearance(X,Y),r=clamp(K*(.014+.035*k*k),px*.32,1.54*px);
+        ctx.beginPath();ctx.ellipse(X,Y,r,r*(1.09+.24*v),side*.33,0,2*PI);
+        ctx.fillStyle=color.bg;ctx.globalAlpha=sceneAlpha*light*.23;ctx.fill();
+        ctx.strokeStyle=color.layers[3];ctx.lineWidth=.19*r;
+        ctx.globalAlpha=sceneAlpha*light*.68;ctx.stroke();
+        glyph(0,7,X-.23*r,Y-1.25*r,3*r,light);
+        ctx.beginPath();ctx.ellipse(X,Y,r*.77,r*(.86+.18*v),side*.33,.22,1.83);
+        ctx.strokeStyle=color.ink;ctx.globalAlpha=sceneAlpha*light*.87;ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // Wind-blown spume runs past the lens at the exit.
+    seed=2137;
+    const burst=exp(-((t-4.54)**2)/.098);
+    if(burst>.003){
+      glow(cx,cy,scale,scale*.74,color.layers[3],.35*burst);
+      for(let i=0;i<2750*detail;i++){
+        const a=i*2.4,k=random(),d=((k+t*1.23+3)%1)**2;
+        glyph(i%7?0:4,i%3?7:3,cx+W*d*cos(a),cy+H*d*sin(a),px*(.59+3*d),burst*sqrt(d)*1.37);
+      }
+    }
+    // Keep the header and the opening caption readable as the lip crosses.
+    const shade=ctx.createLinearGradient(0,0,0,H);
+    shade.addColorStop(0,color.bg+'F7');
+    shade.addColorStop(.095,color.bg+'9E');
+    shade.addColorStop(.19,color.bg+'00');
+    ctx.globalAlpha=sceneAlpha;ctx.fillStyle=shade;ctx.fillRect(0,0,W,H*.19);
+    if(caption>.01)glow(W*.19,H*.21,W*(portrait?1.2:.47),H*.49,color.bg,.97*caption);
+    // Only the tip of the board and the two lines of wake enter the shot.
+    const h=H*(.189+.019*sin(4.6*t)),w=scale*.124;
+    const board=smooth((age+.64)/1.19)*(1-release);
+    if(board===0){sceneAlpha=alpha;return}
+    sceneAlpha*=board;
+    ctx.save();
+    ctx.translate(W*(.494+.047*sin(2.7*t)),H*1.018+h*(1-board));ctx.rotate(-roll*.94+.098*sin(t*2.9));
+    ctx.beginPath();ctx.moveTo(-w*.82,0);ctx.quadraticCurveTo(-w*.62,-h*.8,0,-h);
+    ctx.quadraticCurveTo(w*.62,-h*.8,w*.82,0);ctx.closePath();
+    ctx.fillStyle=phase>.5?color.bg:mono?'#141414':'#123D52';ctx.globalAlpha=sceneAlpha*.96;ctx.fill();
+    ctx.strokeStyle=color.ink;ctx.lineWidth=scale*.0026;ctx.globalAlpha=sceneAlpha*.87;ctx.stroke();
+    ctx.save();ctx.clip();
+    ctx.strokeStyle=color.accent;ctx.lineWidth=scale*.005;
+    ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(0,0);ctx.stroke();
+    ctx.lineWidth=scale*.009;
+    for(const y of [-.47,-.39]){
+      ctx.beginPath();ctx.moveTo(-w,y*h);ctx.lineTo(w,(y-.2)*h);ctx.stroke();
+    }
+    ctx.restore();
+    const stride=scale*.006;
+    for(let i=0;i<40;i++){
+      const q=i/40,width=w*.78*sqrt(q);
+      for(let j=-14;j<=14;j++){
+        const x=width*j/14,y=-h*(1-q);
+        glyph(!j?9:abs(j)>12?18:2,!j||i===16||i===17?6:7,x,y,stride*1.64,!j||abs(j)>12?.96:.37);
+      }
+    }
+    seed=907;
+    for(let i=0;i<440;i++){
+      const u=(random()+2.28*t+3)%1,k=random(),x=w*sqrt(u)*(.82+.81*k);
+      glyph(i%6?0:4,i%2?7:3,i%2?x:-x,-h*(1-u)*.82-k*stride*7,stride*(1.53+1.77*k),u*.89);
+    }
+    ctx.restore();sceneAlpha=alpha;
+  }
+
+  function drawWater(dt){
+    const s=film.scene,t=s?state.elapsed:state.t;
+    const fold=s?.kind==='end'?smooth(film.age/1.85):0;
+    caption=s?captionOpacity(s,film.age):1;
+    const intro=s?smooth((t-2.5)/1.24):1;
+    ctx.globalAlpha=1;ctx.fillStyle=color.bg;ctx.fillRect(0,0,W,H);
+    ctx.globalAlpha=(.13+.87*intro)*(1-fold);
+    ctx.drawImage(sky,0,0,W,H);
+    if(fold>0)atmosphere(movieEffect());
+    if(!s||s.kind==='end')sea(t,dt,fold);
+    else{
+      // Captions still follow the milestones. Water can cross their
+      // boundaries, including when seeking directly to an export frame.
+      if(t<4.46){
+        sceneAlpha=1-smooth((t-2.83)/1.63);
+        drops(t);
+        sceneAlpha=1;
+      }
+      if(t>2.5&&t<5.4)channel(t,false);
+      const riverAge=t-waterAt.river,seaAge=t-waterAt.sea;
+      let pool;
+      if(t>=5.4&&riverAge<1.86){
+        sceneAlpha=1-smooth((riverAge-.21)/1.65);
+        pool=cascade(t-waterAt.falls-diveDuration);
+      }
+      if(riverAge>-1.12){
+        sceneAlpha=smooth((riverAge+1.12)/1.04);
+        ocean(seaAge,dt,pool);
+      }
+      sceneAlpha=1;
+    }
+    ctx.globalAlpha=1;
+  }
+
   return {resize,light,setMask,drawField};
 }
 function updateScene(){
@@ -1262,12 +2698,54 @@ function storyboard(){
   }
   return list;
 }
-const scenes=storyboard(),endScene=scenes.at(-1),runtime=endScene?endScene.at+endScene.duration:0;
+// The water film follows cumulative contributions. Several milestones can
+// share a date, even when the entire year fits into a single active day.
+const diveDuration=6,surfLead=.5;
+const waterChapters=[
+  ['drop','水滴',0,3.5],['brook','涓涓细流',.1,5.5],['falls','瀑布',.35,5+diveDuration],
+  ['river','大江大河',.7,7],['sea','海洋',1,11],['end','片尾海报',1,4]
+];
+// Camera, colour, captions and audio share the same chapter boundaries.
+const waterAt={};
+waterChapters.reduce((t,[kind,,,duration])=>{
+  waterAt[kind]=t;
+  return t+duration;
+},0);
+function waterStory(){
+  if(!total)return [];
+  return waterChapters.map(([kind,name,fraction,duration])=>{
+    const id=days.findIndex(d=>d.total>=max(1,Math.ceil(fraction*total)));
+    return {kind,name,id,at:waterAt[kind],duration};
+  });
+}
+let scenes,endScene,runtime,landscape;
 const film={scene:null,manual:false,original:'night',age:0,mask:null};
-const landscape=makeLandscape(canvas,state,film,mouse,pulses);
+function loadMode(){
+  scenes=mode==='water'?waterStory():storyboard();
+  endScene=scenes.at(-1);runtime=endScene?endScene.at+endScene.duration:0;
+  landscape=makeLandscape(canvas,state,film,mouse,pulses);
+  landscape.light(phase);
+  describeMode();setupPoster();
+}
+function changeMode(name,gray=false){
+  const nextMono=name==='water'&&gray;
+  if(film.scene||(mode===name&&mono===nextMono))return;
+  stopSound();pulses.length=0;
+  mode=name;mono=nextMono;
+  try{localStorage.setItem(modeKey,mono?'mono':mode)}catch{}
+  loadMode();paintTheme();updateScene();describe();
+}
+$('waterMode').onclick=()=>changeMode('water');
+$('monoMode').onclick=()=>changeMode('water',true);
+$('mountainMode').onclick=()=>changeMode('mountain');
 function cue(s){
   const d=days[s.id],first=days[scenes[0].id];
   switch(s.kind){
+    case 'drop':return [d.n,'次贡献','今年的第一滴水，落在这一天。'];
+    case 'brook':return [d.total,'累计贡献','水滴汇成细流。你已活跃了 '+d.active+' 天。'];
+    case 'falls':return [d.total,'累计贡献','飞流直下三千尺，疑是银河落九天。'];
+    case 'river':return [d.total,'累计贡献','溪流汇入大江。你已活跃了 '+d.active+' 天。'];
+    case 'sea':return [total,'年度贡献','这一年，每一滴水都流进了海。'];
     case 'first':return [d.n,'次贡献','这是你今年第一次在 GitHub 留下记录。'];
     case 'rain':return [d.total,'次贡献','从 '+first.md+'到这一天，你活跃了 '+d.active+' 天。'];
     case 'wind':return [best,'天连续贡献','你今年最长的连续记录，从这一天开始。'];
@@ -1288,12 +2766,15 @@ function setupPoster(){
   $('scores').innerHTML=stats.map(([n,l])=>'<div><b>'+fmt(n)+'</b><span>'+l+'</span></div>').join('');
   $('reel').innerHTML=scenes.map(s=>'<i style="flex:'+s.duration+'"><b></b></i>').join('');
 }
+function sceneDate(s){
+  return (s.name?s.name+'  /  ':'')+D.year+'.'+days[s.id].date;
+}
 function setScene(s){
   film.scene=s;state.day=s.id;
   $('wrap').dataset.scene=s.kind;
   if(s.kind!=='end'){
     const [n,unit,line]=cue(s);
-    $('handle').textContent=D.year+'.'+days[s.id].date;
+    $('handle').textContent=sceneDate(s);
     details(n,unit,'<span id="subtitle"></span><b id="caret" aria-hidden="true"></b>');
     film.line=line;
     const i=scenes.indexOf(s);
@@ -1301,26 +2782,125 @@ function setScene(s){
   }
   landscape.setMask();
 }
+// Water has separate inks for the sky, the moving strokes and the
+// translucent sheet. The interactive day/night themes remain independent.
+const waterInk=['#6997E6','#2771C6','#34C7DE','#9DF9F3','#4DADFF'];
+const dayInk=['#739694','#458A8B','#277778','#123F4D','#316972'];
+const waterLooks={
+  drop:{...night,bg:'#060E21',hot:'#FFDF9F',glyphs:waterInk},
+  brook:{...night,bg:'#071721',sky:'#176659',hot:'#FFD687',accent:'#FFBB73',
+    layers:['#72A990','#54A49C','#83D6B9','#ABE6D5','#56BDB0'],
+    glyphs:['#619E95','#309A8E','#54D2C2','#D8FFF1','#82CFAF']},
+  falls:{...night,bg:'#070F1D',sky:'#3B4E6D',ink:'#F4FAFF',hot:'#FFF0D5',
+    layers:['#8692AC','#687EAE','#8EA3CE','#DCEBF5','#7999B8'],
+    glyphs:['#859ABC','#597AA5','#8BBFE6','#E7FAFF','#8DB5E0']},
+  river:{...day,bg:'#B9CDCB',sky:'#FFF0CF',ink:'#0B2D3A',muted:'#34565B',accent:'#913520',hot:'#7C3F27',
+    layers:['#6F908B','#407779','#417886','#104650','#203A40'],
+    glyphs:['#678586','#387177','#1B5962','#093444','#285466']},
+  sea:{...night,bg:'#070F29',sky:'#154386',ink:'#FCF6E8',hot:'#FFE8BF',
+    layers:['#587DDE','#2A67C2','#3986D7','#99E9DE','#5792CF'],
+    glyphs:['#4067CF','#1760AE','#26B8AA','#9DFFE3','#5E99F2']},
+  end:{...night,glyphs:waterInk}
+};
+// Let the light travel through the spray, across the valley and back
+// under the wave. At a held colour the sky and glyph atlas can be reused.
+const waterFades=[
+  [waterAt.brook-.95,waterAt.brook+1.28,'brook'],
+  [waterAt.falls-2.68,waterAt.falls+.25,'falls'],
+  [waterAt.river-.14,waterAt.river+2.7,'river'],
+  [waterAt.sea-2.46,waterAt.sea+.08,'sea'],
+  [waterAt.end-1.24,waterAt.end+1.48,'end']
+];
+// In the monochrome print, reserve the brightest whites for whitewater.
+// The valley opens into a high-key paper sky before the deep black ocean.
+const inkLooks={
+  drop:{bg:'#020202',sky:'#151515',ink:'#FFFFFF',muted:'#C7C7C7',line:'#444444',
+    accent:'#F3F3F3',hot:'#FFFFFF',bars:'#989898',
+    layers:['#4B4B4B','#575757','#626262','#EEEEEE','#A0A0A0'],
+    glyphs:['#6C6C6C','#747474','#BEBEBE','#FAFAFA','#DDDDDD']},
+  brook:{bg:'#060606',sky:'#323232',ink:'#FFFFFF',muted:'#D3D3D3',line:'#424242',
+    accent:'#EDEDED',hot:'#FFFFFF',bars:'#BDBDBD',
+    layers:['#464646','#585858','#626262','#9D9D9D','#DBDBDB'],
+    glyphs:['#7B7B7B','#515151','#BBBBBB','#FFFFFF','#878787']},
+  falls:{bg:'#010101',sky:'#202020',ink:'#FFFFFF',muted:'#BABABA',line:'#353535',
+    accent:'#E5E5E5',hot:'#FFFFFF',bars:'#999999',
+    layers:['#343434','#464646','#656565','#F1F1F1','#AAAAAA'],
+    glyphs:['#696969','#454545','#929292','#EEEEEE','#868686']},
+  river:{bg:'#E9E9E9',sky:'#FFFFFF',ink:'#050505',muted:'#383838',line:'#AAAAAA',
+    accent:'#111111',hot:'#303030',bars:'#414141',
+    layers:['#999999','#707070','#888888','#212121','#1C1C1C'],
+    glyphs:['#848484','#434343','#202020','#020202','#474747']},
+  sea:{bg:'#010101',sky:'#0D0D0D',ink:'#FFFFFF',muted:'#DADADA',line:'#383838',
+    accent:'#F0F0F0',hot:'#F6F6F6',bars:'#909090',
+    layers:['#333333','#444444','#595959','#C9C9C9','#808080'],
+    glyphs:['#515151','#373737','#8C8C8C','#FDFDFD','#777777']}
+};
+inkLooks.end=inkLooks.drop;
+function waterBlend(a,b,k){
+  if(!k)return a;
+  if(k===1)return b;
+  const river=mono?inkLooks.river:waterLooks.river;
+  const crossing=a===river||b===river;
+  // Switch text contrast over mid-grey while the mist fades smoothly.
+  const threshold=mono?.5:b===river?.54:.46;
+  const fg=crossing?Number(k>threshold):k,palette={};
+  for(const key of ['bg','sky','hot','accent'])palette[key]=blend(a[key],b[key],k);
+  for(const key of ['line','bars','ink','muted'])palette[key]=blend(a[key],b[key],fg);
+  palette.layers=a.layers.map((v,i)=>blend(v,b.layers[i],k));
+  // Stagger the silver glints and darker currents on the monochrome
+  // print so the water stays visible through the change of exposure.
+  const stroke=crossing?smooth((k-.35)/.3):k;
+  palette.foam=blend(a.ink,b.ink,mono&&crossing?smooth((k-.56)/.24):stroke);
+  palette.glyphs=a.glyphs.map((v,i)=>
+    blend(v,b.glyphs[i],mono&&crossing?smooth((k-.19-.08*i)/.23):stroke));
+  return palette;
+}
+function waterLight(t){
+  const looks=mono?inkLooks:waterLooks;
+  let from='drop';
+  for(const [start,stop,to] of waterFades){
+    if(t>=stop){from=to;continue}
+    if(t<=start)break;
+    const a=looks[from],b=looks[to],k=smooth((t-start)/(stop-start));
+    const value=from==='river'?1-k:to==='river'?k:0;
+    return {value,palette:waterBlend(a,b,k)};
+  }
+  return {value:Number(from==='river'),palette:looks[from]};
+}
 function lightAt(t){
-  const span=endScene.at;
-  const progress=t/span;
+  if(mode==='water')return waterLight(t);
+  const progress=t/endScene.at;
   const rise=smooth((progress-.277)/.136);
   const dusk=.78*smooth((progress-.525)/.122)+.22*smooth((progress-.835)/.092);
-  return rise*(1-dusk);
+  const value=rise*(1-dusk);
+  return {value,palette:skyColors(value)};
 }
 function filmLight(t){
   if(film.manual)return;
-  const light=lightAt(t);
-  if(light===phase&&goal===phase)return;
-  phase=goal=light;
+  const {value,palette}=lightAt(t);
+  if(value===phase&&goal===phase&&color===palette)return;
+  phase=goal=value;
   const name=phase>.5?'day':'night';
   if(root.dataset.theme!==name){
     root.dataset.theme=name;
     for(const btn of themeButtons)btn.setAttribute('aria-pressed',String(btn.dataset.theme===name));
   }
-  paintTheme();
+  paintTheme(palette);
 }
 const sceneAt=t=>scenes.find(scene=>t<scene.at+scene.duration)||endScene;
+// Leave the view unobstructed once the rider enters the barrel.
+function captionOpacity(s,age){
+  if(s.kind==='end')return 0;
+  if(s.kind==='brook')return smooth(age/.29)*(1-smooth((age-2.91)/.84));
+  if(s.kind==='river')return smooth((age-1.58)/.47)*smooth((s.duration-age-1.52)/.49);
+  if(s.kind==='falls')return smooth((age-diveDuration+.14)/.53)*smooth((s.duration-age)/.32);
+  const fade=s.kind==='sea'?1-smooth((age-1.68-surfLead)/.5):smooth((s.duration-age)/.32);
+  return smooth(age/.29)*fade;
+}
+function subtitleLength(s,age,line){
+  const delay=s.kind==='falls'?diveDuration:s.kind==='river'?1.58:0;
+  return floor(clamp((age-delay-.17)/1.13)*line.length);
+}
 function movieFrame(t){
   const s=sceneAt(t);
   if(s!==film.scene)setScene(s);
@@ -1328,10 +2908,10 @@ function movieFrame(t){
   film.age=age;
   filmLight(t);
   const ending=s.kind==='end';
-  const opacity=ending?0:smooth(age/.29)*smooth((s.duration-age)/.32);
+  const opacity=captionOpacity(s,age);
   $('hero').style.opacity=opacity;
   if(!ending){
-    const n=reduced.matches?film.line.length:floor(clamp((age-.17)/1.13)*film.line.length);
+    const n=reduced.matches?film.line.length:subtitleLength(s,age,film.line);
     const line=film.line.slice(0,n);
     if($('subtitle').textContent!==line)$('subtitle').textContent=line;
     $('caret').style.opacity=n<film.line.length||age%.92<.58?'1':'0';
@@ -1372,17 +2952,18 @@ const canScore=!!(OfflineContext&&LiveContext);
 let selectedScore=library[0][0];
 const trackCache=new Map();
 function trackFor(id){
-  if(!trackCache.has(id)){
-    const track=renderPart(id).catch(error=>{trackCache.delete(id);throw error});
-    trackCache.set(id,track);
+  const key=mode+':'+id;
+  if(!trackCache.has(key)){
+    const track=renderPart(id,scenes,endScene,runtime).catch(error=>{trackCache.delete(key);throw error});
+    trackCache.set(key,track);
   }
-  return trackCache.get(id);
+  return trackCache.get(key);
 }
 const score=(id=selectedScore)=>Promise.all([trackFor(id),trackFor('fx')]);
 
 // The instruments stay in the low and middle registers. Use half rate for
 // cached stems, then let Web Audio resample at playback or 48 kHz export.
-async function renderPart(id){
+async function renderPart(id,scenes,endScene,runtime){
   const fx=id==='fx',space=id==='02',lofi=id==='03',rate=sampleRate/2;
   const ac=new OfflineContext(2,runtime*rate,rate);
   const bus=ac.createGain(),room=ac.createConvolver(),wet=ac.createGain();
@@ -1474,13 +3055,100 @@ async function renderPart(id){
     tone(out,t,f,v,3.1,.065);
     tone(out,t+.018,f*2.003,v*.095,1.85,.056);
   }
+  const waterPhrases={drop:'first',brook:'rain',falls:'peak',river:'trail',sea:'gold'};
+  function droplet(t,f,level,pan){
+    // An impact, then the short upward chirp of a bubble.
+    air(t,.14,1260,level*.85,pan);
+    tone(panAt(pan),t+.007,f,level,.36,.006,f*1.6);
+  }
+  // The exit accent follows the board, before the final open-water glide.
+  const surfExit=surfLead+8.54;
   let climb=0;
   for(const {kind,at,duration} of scenes){
-    const gold=kind==='gold',end=kind==='end',first=kind==='first';
-    const [bass,chord,melody]=phrases[kind==='number'?(climb++%2?'rise':'lift'):kind];
+    const gold=kind==='gold',end=kind==='end',first=kind==='first'||kind==='drop';
+    const phrase=waterPhrases[kind]||kind;
+    const [bass,chord,melody]=phrases[phrase==='number'?(climb++%2?'rise':'lift'):phrase];
     const t=at+(gold?.54:0),span=at+duration-t;
-    const accent=first?.66:end?.7:kind==='peak'||gold?1.09:.89;
-    if(fx){
+    const accent=first?.66:end?.7:phrase==='peak'||gold?1.09:.89;
+    if(fx&&waterPhrases[kind]){
+      if(kind==='drop'){
+        droplet(t+.85,550,.21,-.27);
+        droplet(t+1.67,440,.23,.3);
+        droplet(t+2.49,330,.25,0);
+      }else if(kind==='brook'){
+        // The last ripple gathers into a stream before the camera moves.
+        air(t-1.42,span+1.97,980,.071,-.28,1.69);
+        air(t-.53,span+1.07,625,.052,.44,1.86);
+        for(let i=0;i<15;i++){
+          droplet(t+(i+random())*span/15,480+random()*520,.024+random()*.035,random()*1.4-.7);
+        }
+      }else if(kind==='falls'){
+        const pool=t+4.4,rise=t+diveDuration;
+        // Approaching the rim, the distant roar builds under the stream.
+        air(t-1.41,3.86,340,.25,.29,1.97);
+        air(t-.84,6.98,153,.39,.04,2.87);
+        air(t-.42,2.29,947,.21,-.51,.49);
+        // Acceleration brightens the spray. The pan follows the turn at
+        // water level and settles in the middle as the camera looks up.
+        const rush=ac.createBufferSource(),band=ac.createBiquadFilter(),pan=panAt(.31);
+        rush.buffer=hiss;rush.loop=true;
+        rush.playbackRate.setValueAtTime(.89,t);
+        rush.playbackRate.linearRampToValueAtTime(1.15,pool);
+        band.type='bandpass';band.Q.value=.76;
+        band.frequency.setValueAtTime(285,t);
+        band.frequency.exponentialRampToValueAtTime(1030,pool-.09);
+        band.frequency.exponentialRampToValueAtTime(342,pool+.39);
+        pan.pan.setValueAtTime(.31,t);
+        pan.pan.linearRampToValueAtTime(-.76,pool+.03);
+        pan.pan.linearRampToValueAtTime(.8,pool+.93);
+        pan.pan.linearRampToValueAtTime(0,rise+.03);
+        band.connect(pan);
+        envelope(rush,band,t,4.23,6.34,.39,true);
+        // Brief impact, then the deeper wash below the falling water.
+        air(pool-.23,1.45,1100,.32,.61,.24);
+        tone(low,pool,107,.149,.87,.026,44);
+        air(pool-.39,3.45,169,.47,-.21,.56);
+        air(pool+.24,1.82,510,.27,.73,.51);
+        air(rise-.84,6.95,153,.43,.04,1.84);
+        air(rise-.37,4.76,419,.36,-.44,1.16);
+        air(rise+.05,3.28,698,.41,.76,.63);
+        air(rise+.13,2.54,1160,.36,-.79,.49);
+        air(rise+.47,4.16,97,.43,-.24,.73);
+      }else if(kind==='river'){
+        // The pool drains into the river as the low roar falls away.
+        air(t-.98,span+1.94,470,.144,.32,1.48);
+        air(t-.45,span+1.21,730,.086,-.43,1.67);
+        // Wind moves across the ears on the bank. Surface hiss builds
+        // underneath it as the flight levels out beyond the sandbars.
+        air(t+1.61,4.26,388,.111,-.61,1.57);
+        air(t+3.22,3.65,655,.132,.55,1.29);
+        air(t+4.94,3.1,1180,.119,-.26,1.18);
+        air(t+span-1.47,2.94,232,.19,.28,1.53);
+      }else if(kind==='sea'){
+        // The near wall rises on the right, followed by the lip on the left.
+        const wave=t+surfLead,exit=t+surfExit;
+        air(t,1.94+surfLead,1020,.19,-.38,.4);
+        air(t+.09,2.52+surfLead,560,.44,.78,1.64+surfLead);
+        air(t+.27,3.16+surfLead,145,.46,.42,1.53+surfLead);
+        air(wave+1.47,1.24,860,.29,-.65,.43);
+        // Let the high spray recede while the low wash rolls across the barrel.
+        air(wave+1.62,3.87,265,.39,-.63,.82);
+        air(wave+2.08,4.57,124,.48,.21,1.28);
+        air(wave+4.19,3.71,216,.32,.67,1.24);
+        air(wave+5.34,3.63,139,.47,-.42,1.26);
+        droplet(wave+3.03,530,.055,.76);
+        droplet(wave+3.27,740,.036,.49);
+        droplet(wave+4.94,410,.051,-.64);
+        droplet(wave+6.43,635,.044,.25);
+        // Restore the full spectrum as the board clears the spray.
+        air(exit-1.12,2.19,395,.34,.65,.96);
+        tone(low,exit,107,.154,.9,.024,46);
+        air(exit-.28,1.44,1080,.39,-.76,.3);
+        air(exit-.1,1.33,755,.31,.77,.21);
+        // A last wash reaches the still water underneath the closing title.
+        air(exit+.16,3.75,390,.119,-.16,.69);
+      }
+    }else if(fx){
       if(!end&&!gold){
         for(const tap of first?[.14,.32]:[.21,.32,.54,.75])key(at+tap,(first?.38:.115)*(.78+random()*.32));
       }
@@ -1507,7 +3175,24 @@ async function renderPart(id){
       pad(t+.09,chord[1],.032*accent,span+.44,.8,.49);
       felt(t+.08,chord[0],.12*accent);
       felt(t+1.15,chord[1],.076*accent);
-      for(const [beat,n] of melody)felt(at+beat*.25,n,.157*(.85+random()*.2));
+      // Descend to the pool, leave space for the splash, then reprise
+      // the original ascending phrase with the outward camera movement.
+      if(kind==='falls'){
+        for(const [delay,n] of [[.24,74],[1.61,71],[2.64,67],[3.34,66],[3.81,62],[5.24,55]]){
+          felt(t+delay,n,.111);
+        }
+      }
+      const start=kind==='falls'?at+diveDuration:kind==='sea'?at+surfLead:at;
+      for(const [beat,n] of melody)felt(start+beat*.25,n,.157*(.85+random()*.2));
+      if(kind==='river'){
+        // Two quiet notes carry the open bend into the approaching swell.
+        felt(t+4,chord[1],.078);
+        felt(t+5.25,chord[2],.092);
+      }else if(kind==='sea'){
+        felt(start+4.63,chord[1],.078);
+        felt(start+6.12,chord[2],.101);
+        felt(t+surfExit,chord[3],.13);
+      }
     }else if(space){
       // Slowly opening stereo voicings and distant echoes, no percussion.
       pad(t,bass,.082*accent,span+1.32,.87,.21);
@@ -1790,7 +3475,7 @@ function closeFilm(){
   if(!film.manual)chooseTheme(film.original,true);
   updateScene();
 }
-setupPoster();
+loadMode();
 
 for(const m of months.slice(0,monthCount)){
   const b=document.createElement('button');b.dataset.m=m.id;
@@ -1882,7 +3567,7 @@ requestAnimationFrame(loop);
 // captions and statistics, without any browser or playback controls.
 const githubMark=new Path2D(document.querySelector('h1 path').getAttribute('d'));
 const dateRange=D.year+'.01.01 — '+D.asOf.replaceAll('-','.');
-const sceneName=s=>({
+const sceneName=s=>s.name||({
   first:'第一次贡献',rain:'活跃足迹',wind:'连续贡献的起点',peak:'单日峰值',
   trail:'连续贡献 '+s.value+' 天',number:'第 '+fmt(s.value)+' 次贡献',
   gold:'第 '+fmt(s.value)+' 次贡献',end:'片尾海报'
@@ -1893,13 +3578,14 @@ function createShot(output,width,height,shot,video,anonymous){
   const margin=vertical?74:94,top=tall?150:74;
   const header=D.demo?'示例数据':anonymous?'':'@'+D.login;
   const fixed=goal>.5?1:0;
+  const graded=video||mode==='water'&&shot.scene&&film.scene&&!film.manual;
   const clock={t:state.t,motion:false,scope:shot.scope||'year',id:shot.id,day:-1,elapsed:0};
   const reel={scene:video?scenes[0]:shot.scene,age:0};
   const field=makeLandscape(output,clock,reel);
   field.light(video?0:fixed);
   field.resize(width,height,1,vertical,height*(vertical?.37:.50));
   const c=output.getContext('2d');
-  const mono='Plex,monospace',sans='Space,"PingFang SC","Microsoft YaHei",sans-serif';
+  const monoFont='Plex,monospace',sans='Space,"PingFang SC","Microsoft YaHei",sans-serif';
   let palette;
   function text(value,x,y,size,ink,limit,face=sans,align='left',weight=500){
     c.textAlign=align;c.textBaseline='middle';c.fillStyle=ink;
@@ -1910,13 +3596,13 @@ function createShot(output,width,height,shot,video,anonymous){
     c.save();c.translate(margin,top-22);c.scale(44/496,44/512);
     c.fillStyle=palette.ink;c.fill(githubMark);c.restore();
     text('GitHub',margin+60,top,35,palette.ink,129,sans,'left',650);
-    text('/',margin+201,top,28,palette.muted,30,mono);
+    text('/',margin+201,top,28,palette.muted,30,monoFont);
     text('2026 年度报告',margin+240,top,26,palette.ink,200);
-    if(header)text(header,width-margin,top,27,palette.muted,width-margin*2-470,mono,'right');
+    if(header)text(header,width-margin,top,27,palette.muted,width-margin*2-470,monoFont,'right');
   }
   function poster(){
     const cols=vertical?2:4,spacing=width*(vertical?.39:.2);
-    text(dateRange,width/2,height*(vertical?.19:.158),vertical?29:26,palette.muted,width*.8,mono,'center');
+    text(dateRange,width/2,height*(vertical?.19:.158),vertical?29:26,palette.muted,width*.8,monoFont,'center');
     stats.forEach(([n,label],i)=>{
       const x=width/2+(i%cols-(cols-1)/2)*spacing;
       const y=height*(vertical?.578+floor(i/2)*.151:.706);
@@ -1926,7 +3612,7 @@ function createShot(output,width,height,shot,video,anonymous){
         c.fillStyle=palette.line;c.fillRect(x-spacing/2,y-16,2,tall?104:80);
       }
     });
-    text('> See you in 2027_',width/2,height*(tall?.87:.902),tall?32:26,palette.accent,width*.85,mono,'center');
+    text('> See you in 2027_',width/2,height*(tall?.87:.902),tall?32:26,palette.accent,width*.85,monoFont,'center');
   }
   function overview(){
     if(shot.scope==='day'){
@@ -1948,7 +3634,7 @@ function createShot(output,width,height,shot,video,anonymous){
     const y=height*(vertical?.162:.191);
     const size=tall?181:vertical?135:164;
     const area=vertical?width-2*margin:width*.418;
-    text('>_ '+date,margin,y,tall?33:26,palette.accent,area,mono);
+    text('>_ '+date,margin,y,tall?33:26,palette.accent,area,monoFont);
     const key=n+palette.ink;
     if(plateKey!==key){
       plateKey=key;
@@ -1987,11 +3673,15 @@ function createShot(output,width,height,shot,video,anonymous){
     const scene=video?sceneAt(time):shot.scene;
     if(scene){
       if(scene!==reel.scene){reel.scene=scene;field.setMask()}
-      clock.elapsed=video?time:scene.at+scene.duration*.68;
+      const highlightTime={drop:2.12,falls:diveDuration+4.44,sea:tall?1.42:1.06};
+      clock.elapsed=video?time:scene.at+(highlightTime[scene.kind]??scene.duration*.68);
       clock.t=clock.elapsed;clock.day=scene.id;
       reel.age=clock.elapsed-scene.at;
     }
-    palette=field.light(video?lightAt(time):fixed);
+    if(graded){
+      const light=lightAt(clock.elapsed);
+      palette=field.light(light.value,light.palette);
+    }else palette=field.light(fixed);
     field.drawField(0);
     c.save();masthead();
     if(scene?.kind==='end'){
@@ -2000,9 +3690,9 @@ function createShot(output,width,height,shot,video,anonymous){
     }else if(scene){
       const [n,unit,line]=cue(scene);
       const age=reel.age;
-      c.globalAlpha=smooth(age/.29)*smooth((scene.duration-age)/.32);
-      const length=video?floor(clamp((age-.17)/1.13)*line.length):line.length;
-      hero(D.year+'.'+days[scene.id].date,n,unit,line.slice(0,length));
+      c.globalAlpha=captionOpacity(scene,age);
+      const length=video?subtitleLength(scene,age,line):line.length;
+      hero(sceneDate(scene),n,unit,line.slice(0,length));
     }else{
       hero(...overview());
       calendar();
@@ -2290,8 +3980,8 @@ async function updatePreview(){
     if(turn!==revision)return;
     config=codec;fallback=video&&!config?recorderType(withAudio):'';
     drawPreview=createShot(preview,w,h,video?{}:shots.get(highlight.value),video,$('anonymous').checked);
-    const sample=scenes.find(s=>s.kind==='gold'||s.kind==='peak')||scenes[0];
-    drawPreview(video?sample.at+sample.duration*.65:0);
+    const sample=scenes.find(s=>s.kind==='sea'||s.kind==='gold'||s.kind==='peak')||scenes[0];
+    drawPreview(video?sample.at+(sample.kind==='sea'?4.26+surfLead:sample.duration*.65):0);
     if(video&&!config&&!fallback){
       $('format').textContent='—';
       $('filmHint').textContent=withAudio?'此浏览器不支持有声视频，请取消勾选「包含回放声音」或换用桌面版 Chrome。':'此浏览器不支持视频导出。请换用桌面版 Chrome，或保存高光截图。';
@@ -2373,7 +4063,7 @@ $('saveMedia').onclick=async()=>{
     if(signal.aborted)return;
     if(!blob?.size)throw new Error('文件为空');
     const ext=blob.type.split('/')[1];
-    const name=video?'film':highlight.value;
+    const name=(video?'film':highlight.value)+(mono?'-water-mono':mode==='water'?'-water':'');
     const link=document.createElement('a');
     link.href=outputURL=URL.createObjectURL(blob);
     const suffix=video&&$('includeSound').checked?'-'+selectedScore:'';
