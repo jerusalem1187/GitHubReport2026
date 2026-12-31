@@ -181,13 +181,17 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
 @media(min-aspect-ratio:2/1){#hero{top:15%}.measure{font-size:min(8.2vw,14vh)}}
 @media(max-width:900px){:root{--pad:4vw}#controls{gap:24px}#hint{display:none}.tools{gap:0}.tools i{margin:0 8px}}
 @media(max-width:700px),(max-aspect-ratio:4/5){
- :root{--pad:5.5vw;--bottom:clamp(150px,20svh,202px)}
- main{min-height:620px}
  header{top:max(11px,2.3%)}
  h1{gap:6px;font-size:13px}h1 svg{height:1.6em;width:1.6em}h1 em{margin:0 2px}h1 span{font-size:12px}h1 b{font-size:16px}
  #fullscreen,.tools i{display:none}
  .themes{margin-right:5px}.themes button{min-width:35px;height:29px}.themes span{display:none}
  .tools{margin-right:-6px} .tools button:not([data-theme]){width:30px}.tools svg{height:18px;width:18px}
+}
+/* Stacked controls for upright screens. The canvas swallows touch scrolling,
+   so the page has to fit a small phone with its browser bars showing. */
+@media(max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ :root{--pad:5.5vw;--bottom:clamp(150px,20svh,202px)}
+ main{min-height:420px}
  #hero{top:13%}.account{font-size:13px}.measure{font-size:min(17vw,9.1svh);margin:.16em 0 .19em;gap:.22em}
  #facts{font-size:12px;gap:11px}#label{font-size:13px}
  #controls{height:var(--bottom);bottom:0;flex-direction:column-reverse;gap:0;align-items:stretch}
@@ -200,8 +204,8 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
  #date{font-size:10px}
 }
 @media(max-width:372px){h1 em,h1 b{display:none}.tools button:not([data-theme]){width:28px}}
-@media(min-width:701px) and (max-height:610px){#hero{top:15%}.measure{margin:.04em 0 .08em}#facts{font-size:12px}}
-@media(max-height:520px) and (min-width:701px){main{min-height:400px}:root{--bottom:82px}header{top:8px}footer{bottom:6px}#hero{top:14%}.measure{margin:0;font-size:14vh}#months button{height:20px;margin:0}#play{height:2.65em}}
+@media(orientation:landscape) and (max-height:610px){#hero{top:15%}.measure{margin:.04em 0 .08em}#facts{font-size:12px}}
+@media(max-height:520px) and (orientation:landscape){main{min-height:280px}:root{--bottom:82px}header{top:8px}footer{bottom:6px}#hero{top:14%}.measure{margin:0;font-size:14vh}#months button{height:20px;margin:0}#play{height:2.65em}}
 
 
 /* A quiet frame around the film. The calendar comes back on exit. */
@@ -218,7 +222,7 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
 .movie #facts{max-width:42vw}
 .movie #facts #subtitle{display:inline}
 #posterUser{max-width:85vw;overflow-wrap:anywhere}
-@media(max-width:700px),(max-aspect-ratio:4/5){.movie #facts{max-width:89vw}}
+@media(max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){.movie #facts{max-width:89vw}}
 #caret{width:.58em;height:1.06em;background:var(--accent)}
 .movie .measure{font-size:min(8.85vw,14.3vh);margin:.09em 0 .17em}
 .movie #play{background:none;color:var(--ink);border:1px solid var(--line);height:2.8em;min-width:8em;font-size:13px}
@@ -243,7 +247,7 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
 .finished #controls{justify-content:center}
 .finished #play{border-color:transparent;color:var(--muted)}
 .finished #play:hover{color:var(--ink)}
-@media(max-width:700px),(max-aspect-ratio:4/5){
+@media(max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5){
   .movie{--bottom:clamp(72px,11svh,100px)}
   .movie #controls{flex-direction:row;align-items:center;gap:16px}
   .movie #hero{top:13.4%}
@@ -259,7 +263,7 @@ dialog p{font-size:13px;color:var(--muted);line-height:1.85}
   #scores div:nth-child(3):before{display:none}
   #signoff{top:88%}
 }
-@media(max-height:560px) and (min-width:701px){
+@media(max-height:560px) and (orientation:landscape){
   .movie #hero{top:16%}.movie #facts{font-size:12px}
   #posterLine{top:17%;font-size:11px}#signoff{top:90%;font-size:11px}
 }
@@ -477,7 +481,7 @@ const {sin,cos,pow,sqrt,exp,floor,abs,PI,min,max}=Math;
 const clamp=(n,a=0,b=1)=>min(max(n,a),b),mix=(a,b,f)=>a+(b-a)*f;
 const smooth=k=>(k=clamp(k),k*k*(3-2*k));
 const fmt=n=>n.toLocaleString('en-US'),pad=n=>String(n).padStart(2,'0');
-const mobile=matchMedia('(max-width:700px),(max-aspect-ratio:4/5)');
+const mobile=matchMedia('(max-width:700px) and (orientation:portrait),(max-aspect-ratio:4/5)');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const icon=n=>'<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 const months=Array.from({length:12},(_,id)=>({id,days:[],total:0,active:0,peak:0}));
@@ -498,7 +502,7 @@ let dirty=true,hover=-1,R;
 function surface(width,height){
   const c=document.createElement('canvas');c.width=Math.ceil(width);c.height=Math.ceil(height);return c;
 }
-const mouse={x:0,y:0,strength:0,over:false};
+const mouse={x:0,y:0,strength:0,over:false,moved:-Infinity};
 const pulses=[];
 const dialog=document.querySelector('dialog'),exporter=$('exporter');
 $('handle').textContent=D.demo?'示例数据':'@'+D.login;
@@ -604,15 +608,118 @@ function initialTheme(){
   return 'night';
 }
 
+// Setting each glyph once keeps the per-frame cost independent of font shaping.
+const chars=Array.from(".:-=+*xv/|\\!~;i1t0#@%X<>");
+function castType(px){
+  const mask=surface(px*chars.length,px),c=mask.getContext('2d');
+  c.font='500 '+px*5/6+'px Plex,monospace';c.textAlign='center';c.textBaseline='middle';
+  chars.forEach((ch,i)=>c.fillText(ch,px*(i+.5),px*.49));
+  return mask;
+}
+let typeMask=castType(96);
+const rowLength=1024;
+
+// Draw every character of a frame in one GPU call. Thousands of drawImage calls
+// keep two CPU cores busy instead. The live page and exports take turns on this
+// context. Without WebGL 2 the landscape stamps glyphs one by one.
+function makePress(){
+  const plate=surface(1,1),gl=plate.getContext('webgl2',{antialias:false,depth:false});
+  if(!gl)return null;
+  // Stamping is also faster where the CPU only pretends to be a GPU. Firefox
+  // names the renderer directly, the others through an extension.
+  const about=/webkit/i.test(gl.getParameter(gl.RENDERER))&&gl.getExtension('WEBGL_debug_renderer_info');
+  if(/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(about?about.UNMASKED_RENDERER_WEBGL:gl.RENDERER)))return null;
+  const program=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,`#version 300 es
+    precision highp float;
+    uniform highp sampler2D marks;
+    uniform vec2 page;uniform float scale;uniform vec3 inks[8];
+    out vec2 at;out vec4 ink;flat out vec3 fine;
+    void main(){
+      // Two triangles per character. Reading its data here avoids instancing,
+      // which some drivers run as one draw per instance.
+      int n=gl_VertexID/6,k=gl_VertexID%6;
+      vec4 mark=texelFetch(marks,ivec2(n%${rowLength},n/${rowLength}),0);
+      vec2 corner=vec2(k==1||k==2||k==4,k==2||k>3);
+      vec2 p=(mark.xy+(corner-.5)*mark.z)/page*2.-1.;
+      gl_Position=vec4(p.x,-p.y,0,1);
+      int id=int(mark.w);
+      at=vec2((float(id&31)+corner.x)/${chars.length}.,corner.y);
+      ink=vec4(inks[id>>5],1)*fract(mark.w);
+      // A quarter of a pixel, and the mipmap about four times the drawn size.
+      float size=mark.z*scale;
+      fine=vec3(.25/size/vec2(${chars.length},1),max(0.,floor(log2(96./size)-1.5)));
+    }`],[gl.FRAGMENT_SHADER,`#version 300 es
+    precision highp float;
+    uniform sampler2D type;
+    in vec2 at;in vec4 ink;flat in vec3 fine;out vec4 paint;
+    float tap(float x,float y){return textureLod(type,at+vec2(x,y)*fine.xy,fine.z).a;}
+    void main(){
+      // Strokes are often thinner than a pixel. One sample would break them up
+      // and make them flicker as they move, so average four. That also greys
+      // them, so lift partial coverage to keep the contrast.
+      float sum=tap(-1.,-1.)+tap(1.,-1.)+tap(-1.,1.)+tap(1.,1.);
+      paint=ink*3.*sum/(sum+8.);
+    }`]]){
+    const shader=gl.createShader(type);
+    gl.shaderSource(shader,source);gl.compileShader(shader);gl.attachShader(program,shader);
+  }
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
+  gl.useProgram(program);
+  const [page,zoom,inkwell,marks]=['page','scale','inks','marks'].map(name=>gl.getUniformLocation(program,name));
+  const rows=Math.ceil(total/rowLength)||1;
+  gl.uniform1i(marks,1);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,rowLength,rows,0,gl.RGBA,gl.FLOAT,new Float32Array(rowLength*rows*4));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_NEAREST);
+  for(const side of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,side,gl.CLAMP_TO_EDGE);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  let loaded;
+  plate.addEventListener('webglcontextlost',e=>{e.preventDefault();press=null;dirty=true});
+  plate.addEventListener('webglcontextrestored',()=>{press=makePress();dirty=true});
+  return (ctx,batch,count,scale,inks)=>{
+    const {width,height}=ctx.canvas;
+    if(plate.width!==width||plate.height!==height){
+      plate.width=width;plate.height=height;gl.viewport(0,0,width,height);
+    }
+    if(loaded!==typeMask){
+      loaded=typeMask;
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,typeMask);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(page,width/scale,height/scale);gl.uniform1f(zoom,scale);gl.uniform3fv(inkwell,inks);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,rowLength,Math.ceil(count/rowLength),gl.RGBA,gl.FLOAT,batch);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.drawArrays(gl.TRIANGLES,0,count*6);
+    ctx.globalAlpha=1;ctx.drawImage(plate,0,0,width/scale,height/scale);
+  };
+}
+let press=makePress();
+
 // The live page and the export canvas use the same drawing code. Each has
 // its own viewport, particles, scene clock and palette.
 function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]){
   const ctx=canvas.getContext('2d',{alpha:false});
   let W,H,R,portrait,land,sky,atlas,moon,marks,safeY,phase=0,color=night;
+  // Position and size of each visible character, then its glyph and tint with
+  // the opacity in the fraction. Whole rows, as they are uploaded as a texture.
+  const batch=new Float32Array(Math.ceil(total/rowLength)*rowLength*4);
+  const swatches=()=>[...color.layers,color.hot,color.accent,color.ink];
+  let inks;
+  function mixInks(){
+    inks=swatches().flatMap(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255));
+    atlas=null;
+  }
   function light(value){
     if(phase!==value){
       phase=value;color=skyColors(phase);
-      if(W){paintSky();tintType()}
+      if(W){paintSky();mixInks()}
     }
     return color;
   }
@@ -620,7 +727,7 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     W=width;H=height;R=scale;portrait=vertical;safeY=clearance;
     canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);
     ctx.setTransform(R,0,0,R,0,0);
-    terrain();setupSky();typeAtlas();
+    terrain();setupSky();mixInks();
     if(!state.motion)for(const p of marks)p.lit=selected(p);
     setMask();
   }
@@ -731,7 +838,23 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
       c.globalAlpha=a*(1-away);
       c.fillRect(cx+px,cy+py,w,h);
     }
-    c.restore();c.globalAlpha=1;
+    c.restore();
+    // A quiet year has too few characters to draw the terrain. Shade the
+    // slopes behind them. Like the moon, this is scenery and counts nothing.
+    const bare=1-smooth(total/1600);
+    if(bare)for(let l=0;l<5;l++){
+      const slope=new Path2D();
+      let top=1;
+      for(let i=0;i<=256;i++){
+        const y=ridge(i/256,l);
+        top=min(top,y);slope.lineTo(W*i/256,H*y);
+      }
+      slope.lineTo(W,H);slope.lineTo(0,H);slope.closePath();
+      const fog=c.createLinearGradient(0,H*top,0,H*min(1,top+.42));
+      fog.addColorStop(0,blend(color.bg,color.layers[l],.25));fog.addColorStop(1,color.bg);
+      c.globalAlpha=bare*(.34+.09*l);c.fillStyle=fog;c.fill(slope);
+    }
+    c.globalAlpha=1;
   }
 
   // Interpolate the six depth contours of the field with cubic splines.
@@ -815,36 +938,37 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     const offset=H*(portrait?.375:.413);
     for(const [x,y] of boxes){
       for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
-        cells.push({x:W*.5+(x+(i+.5)/nx-15.5)*step,y:offset+(y+(j+.5)/ny-5)*step});
+        cells.push({x:W*.5+(x+(i+.5)/nx-15.5)*step,y:offset+(y+(j+.5)/ny-5)*step,k:random()});
       }
     }
-    cells.sort((a,b)=>a.x-b.x);
+    // There are more cells than characters. Leave the gaps in random rows,
+    // because evenly spaced ones line up as diagonal stripes.
+    cells.sort((a,b)=>a.x-b.x||a.k-b.k);
     for(let i=0;i<order.length;i++){
       let c=cells[floor(i*cells.length/order.length)],p=order[i];
       p.tx=c.x;p.ty=c.y;p.ts=step/ny*1.35;
     }
   }
-  // Pre-rendering a glyph atlas keeps the per-frame cost independent of font shaping.
-  const chars=Array.from(".:-=+*xv/|\\!~;i1t0#@%X<>");
-  let typeMask;
-  function typeAtlas(){
-    const px=48;
-    typeMask=surface(px*chars.length,px);
-    atlas=surface(px*chars.length,px*8);
-    const c=typeMask.getContext('2d');
-    c.font='500 40px Plex,monospace';c.textAlign='center';c.textBaseline='middle';
-    for(let i=0;i<chars.length;i++)c.fillText(chars[i],px*(i+.5),px*.49);
-    tintType();
-  }
+  // Without WebGL, stamp each glyph from a tinted atlas.
   function tintType(){
+    const mask=castType(48),fills=swatches();
+    atlas=surface(mask.width,48*fills.length);
     const c=atlas.getContext('2d');
-    c.globalCompositeOperation='source-over';
-    [...color.layers,color.hot,color.accent,color.ink].forEach((fill,row)=>{
+    fills.forEach((fill,row)=>{
       c.fillStyle=fill;c.fillRect(0,row*48,atlas.width,48);
     });
     c.globalCompositeOperation='destination-in';
-    c.fillStyle=c.createPattern(typeMask,'repeat-y');
+    c.fillStyle=c.createPattern(mask,'repeat-y');
     c.fillRect(0,0,atlas.width,atlas.height);
+  }
+  function stamp(count){
+    if(!atlas)tintType();
+    for(let i=0;i<count*4;i+=4){
+      const size=batch[i+2],id=floor(batch[i+3]);
+      ctx.globalAlpha=batch[i+3]-id;
+      ctx.drawImage(atlas,(id&31)*48,(id>>5)*48,48,48,batch[i]-size*.5,batch[i+1]-size*.5,size,size);
+    }
+    ctx.globalAlpha=1;
   }
   function selected(p){
     if(film.scene)return 1;
@@ -867,10 +991,27 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     }
     const scale=min(W*(portrait?.8:.44)/w,H*(portrait?.195:.248)/h);
     const size=clamp(sqrt(cells.length/count)*scale*2.1,portrait?3:4,portrait?16:29);
-    return Array.from({length:count},(_,i)=>{
-      const [x,y]=cells[floor((i+.5)*cells.length/count)];
-      return {x:W*(portrait?.5:.71)+x*scale,y:H*(portrait?.507:.292)+y*scale,size};
-    });
+    const cx=W*(portrait?.5:.71),cy=H*(portrait?.507:.292);
+    let spots=Array.from({length:count},(_,i)=>cells[floor((i+.5)*cells.length/count)]);
+    const few=count<900;
+    if(few){
+      // An even stride bunches a small number into columns. Spread the marks
+      // out instead, each time keeping the candidate furthest from the rest.
+      seed=value;spots=[];
+      while(spots.length<count){
+        let best,far=-1;
+        for(let k=0;k<12;k++){
+          const c=cells[floor(random()*cells.length)];
+          let near=Infinity;
+          for(const q of spots)near=min(near,(q[0]-c[0])**2+(q[1]-c[1])**2);
+          if(near>far){far=near;best=c}
+        }
+        spots.push(best);
+      }
+    }
+    const mask=spots.map(([x,y])=>({x:cx+x*scale,y:cy+y*scale,size}));
+    if(few)mask.plate={label,x:cx-w*.5*scale,y:cy+(m.actualBoundingBoxAscent-h*.5)*scale,size:150*scale};
+    return mask;
   }
   function movieEffect(){
     const s=film.scene;
@@ -899,8 +1040,15 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
         ctx.fillRect(W*x,H*y,W*.055*(1+sin(i*.16)),.8);
       }
     }
-    if(kind==='end'&&total<950){
-      // Keep the year legible when the calendar supplies very few characters.
+    const plate=film.mask?.plate;
+    if(plate){
+      // Ten marks cannot spell 10 without the digits behind them.
+      ctx.font='700 '+plate.size+'px Space,monospace';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+      ctx.fillStyle=color.ink;ctx.globalAlpha=e.form*.16;
+      ctx.fillText(plate.label,plate.x,plate.y);
+    }
+    if(kind==='end'){
+      // Keep the year legible when its characters are few or very small.
       const cell=min(W*(portrait?.86:.70)/31,H*(portrait?.218:.36)/10);
       ctx.fillStyle=color.ink;ctx.globalAlpha=fold*.16;
       [...String(D.year)].forEach((digit,i)=>numerals[digit].forEach((row,j)=>{
@@ -998,6 +1146,7 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     const closeup=state.scope==='day'||(state.scope==='month'&&months[state.id].total<20);
     const origin=.5;
     const amp=portrait?.56:1;
+    let count=0;
     for(let k=0;k<land.length;k++){
       const {u,z,l,from,to}=land[k];
       const a=11*u-1.1*t+6*z,b=22*u-1.65*t-9*z;
@@ -1133,12 +1282,13 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
         if(p.lit>1.2){brightness=max(.36,brightness);size*=1.04}
         const alpha=clamp(brightness*mix(f*clearance,1,emphasis)*p.lit*opacity);
         if(alpha<.005||size<=0)continue;
-        ctx.globalAlpha=alpha;
         const tint=accent>=0?accent:p.halo>.35?5:fold>.5?(p.w>.83?6:7):brightness>.61&&p.w>.84&&u>.47&&q<.35?5:l;
-        ctx.drawImage(atlas,ch*48,tint*48,48,48,x+p.vx-size*.5,y+p.vy-size*.5,size,size);
+        const at=count++*4;
+        batch[at]=x+p.vx;batch[at+1]=y+p.vy;batch[at+2]=size;batch[at+3]=ch+tint*32+alpha*.999;
       }
     }
-    ctx.globalAlpha=1;
+    if(press)press(ctx,batch,count,R,inks);
+    else stamp(count);
   }
 
   return {resize,light,setMask,drawField};
@@ -1652,6 +1802,10 @@ if(canScore&&total){
   const prepare=()=>{if(soundEnabled()&&state.scope==='year')score().catch(()=>{})};
   $('play').addEventListener('pointerenter',prepare);
   $('play').addEventListener('focus',prepare);
+  // Synthesis can take seconds. Use the first idle moment so the film opens
+  // without a wait, which on a slow phone could end in the silent fallback.
+  // A busy device may never be idle, so do not wait for that long.
+  setTimeout(()=>window.requestIdleCallback?requestIdleCallback(prepare,{timeout:1000}):prepare(),1500);
 }else{
   soundButton.hidden=true;$('includeSound').disabled=true;
 }
@@ -1743,7 +1897,9 @@ function syncSound(){
 function filmStep(dt){
   if(!live||live.preview)return dt;
   if(live.waiting)return 0;
-  return max(0,live.ctx.currentTime-live.start-state.elapsed);
+  // The audio clock moves in blocks. Follow it closely, but not each step.
+  const drift=live.ctx.currentTime-live.start-state.elapsed-dt;
+  return max(0,dt+(abs(drift)>.06?drift:drift*.15));
 }
 async function soundtrack(){
   const buffers=await score(),levels=volume();
@@ -1761,6 +1917,7 @@ function play(){
   if(state.playing||state.finale||state.scope!=='year'){show();return}
   if(!total)return;
   restoreMotion=state.motion;setMotion(true);
+  fluent=true;pace=0;
   film.original=root.dataset.theme;film.manual=false;
   state.playing=true;state.elapsed=0;hover=-1;
   $('wrap').classList.add('movie');
@@ -1809,6 +1966,7 @@ track.onpointerleave=()=>{hover=-1;drawBars()};
 track.onpointerup=()=>{hover=-1;drawBars()};
 canvas.onpointermove=e=>{
   const r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.over=true;
+  mouse.moved=performance.now();
 };
 canvas.onpointerleave=canvas.onpointercancel=()=>mouse.over=false;
 canvas.onpointerdown=e=>{
@@ -1853,11 +2011,22 @@ document.addEventListener('keydown',e=>{
     }
   }
 });
-let prev=0;
+// Thirty frames a second suit a landscape at rest. The film and a moving
+// pointer get sixty, unless the device cannot keep that up.
+let prev=0,pace=0,fluent=true;
+function lively(now){
+  if(!state.playing&&!pulses.length&&now-mouse.moved>1500){pace=0;return false}
+  const gap=now-prev;
+  if(fluent&&gap>12){
+    pace=pace?mix(pace,min(gap,60),.08):16;
+    fluent=pace<23;
+  }
+  return fluent;
+}
 function loop(now){
   if(exporter.open){prev=0;requestAnimationFrame(loop);return}
   if(!document.hidden&&phase!==goal)stepTheme(now);
-  if(!document.hidden&&(dirty||!dialog.open&&state.motion&&now-prev>1000/32)){
+  if(!document.hidden&&(dirty||!dialog.open&&state.motion&&now-prev>(lively(now)?12:1000/32))){
     const dt=prev?min((now-prev)/1000,.25):0;
     prev=now;
     if(state.motion&&!dialog.open&&(!live?.waiting||live.preview))advance(filmStep(dt));
@@ -1874,7 +2043,7 @@ dialog.addEventListener('close',()=>{prev=0;syncSound()});
 window.addEventListener('resize',updateScene);
 chooseTheme(initialTheme(),true);setMotion(state.motion);
 updateScene();describe();
-document.fonts.ready.then(updateScene);
+document.fonts.ready.then(()=>{typeMask=castType(96);updateScene()});
 requestAnimationFrame(loop);
 
 
