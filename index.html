@@ -495,6 +495,22 @@ const days=D.cal.map((n,i)=>{
   return {i,n,d,m,total,run,active,md:(m+1)+' 月 '+d+' 日',date:pad(m+1)+'.'+pad(d)};
 });
 const last=days.length-1;
+// Average of the values up to reach places away, weighted towards the middle.
+function blur(reach,value){
+  let sum=0,weight=0;
+  for(let k=-reach;k<=reach;k++){
+    const v=value(k),g=exp(-3.6*(k/reach)**2);
+    if(v>=0){sum+=v*g;weight+=g}
+  }
+  return sum/weight;
+}
+// Contributions a day at evenly spaced shares of the year's total, averaged
+// over about a fortnight around each date.
+const steps=240,tempo=[];
+for(let k=0,i=0;total&&k<=steps;k++){
+  while(days[i].total<=total*(k+.5)/(steps+1))i++;
+  tempo.push(blur(18,j=>days[i+j]?.n));
+}
 const stamp=D.demo?'':new Date(Date.parse(D.fetchedAt)+28800000).toISOString().slice(0,16).replace('T',' ').replaceAll('-','.');
 const canvas=$('art');
 const state={motion:!reduced.matches,scope:'year',id:-1,playing:false,t:0,elapsed:0,day:-1,finale:false};
@@ -512,7 +528,7 @@ $('date').textContent=D.demo?'示例截至 '+D.asOf.replaceAll('-','.'):
   (cached?'上次快照 ':'更新于 ')+stamp;
 $('date').title=D.demo?'模拟贡献日历':(cached?'更新失败，显示上次成功保存的数据。':'')+'北京时间 '+stamp;
 $('overview').textContent='滑动山野，拨动字符';
-$('notes').innerHTML='<h3>一笔贡献，一个字符</h3><p>山野由 '+fmt(total)+' 个字符组成，每个字符对应一次 GitHub 贡献。它们从左到右按日期排列，越活跃的日子占据的范围越宽。天空、日月和山势是装饰，不参与计数。</p>'+
+$('notes').innerHTML='<h3>一笔贡献，一个字符</h3><p>山野由 '+fmt(total)+' 个字符组成，每个字符对应一次 GitHub 贡献。它们从左到右按日期排列，越活跃的日子占据的范围越宽。山势跟随贡献的节奏，越忙的时段山越高，取约两周的平均。节奏平均或贡献很少的年份沿用默认山形。天空和日月是装饰，不参与计数。</p>'+
   '<h3>探索这一年</h3><p>点击月份，高亮当月的字符。拖动时间线选择某一天，当天的字符会环绕太阳或月亮。方向键可切换日期，按 Esc 返回全年。年度回放会选取你的贡献里程碑，结束时停在年度海报。按空格暂停或继续，按 1 切到白昼「宣纸朱砂」，按 2 切到夜晚「暮蓝杏月」。</p>'+
   '<h3>统计口径</h3><p id="source"></p>';
 $('source').textContent=D.demo?'当前展示的是 2026 年模拟数据。按仓库 README 中的步骤，可以在本地生成你的报告。':
@@ -727,7 +743,7 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     W=width;H=height;R=scale;portrait=vertical;safeY=clearance;
     canvas.width=Math.round(W*R);canvas.height=Math.round(H*R);
     ctx.setTransform(R,0,0,R,0,0);
-    terrain();setupSky();mixInks();
+    survey();terrain();setupSky();mixInks();
     if(!state.motion)for(const p of marks)p.lit=selected(p);
     setMask();
   }
@@ -866,13 +882,54 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
     [.89,.832,.81,.838,.887,.853,.752,.717,.754,.785,.75],
     [1,1,1,1,1,1,1,1,1,1,1]
   ];
+  // The same field without its rise to the right. An uneven year starts here
+  // and lifts each part in proportion to its pace, on one scale, so the busiest
+  // weeks make the highest peak wherever they fall. An even year keeps the
+  // contours above.
+  const plains=[
+    [.578,.59,.608,.603,.604,.582,.596,.591,.582,.568,.602],
+    [.62,.628,.648,.672,.671,.65,.634,.638,.626,.614,.653],
+    [.683,.686,.695,.733,.746,.703,.695,.731,.713,.651,.71],
+    [.79,.772,.773,.819,.818,.742,.722,.785,.838,.792,.751],
+    [.879,.834,.825,.866,.915,.9,.825,.812,.865,.891,.869],
+    [1,1,1,1,1,1,1,1,1,1,1]
+  ];
+  const climb=[1,.95,.75,.5,.25,0];
+  let field=contours,relief=Array(steps+1).fill(0);
+  function survey(){
+    field=contours;relief.fill(0);
+    if(!total)return;
+    // Taller slopes hold more characters, which moves the dates along them.
+    // A few rounds settle the outline and the dates together.
+    for(let round=0;round<5;round++){
+      const area=[0];
+      for(let i=0;i<=steps;i++){
+        let sum=0;
+        for(let l=0;l<5;l++)sum+=(ridge(i/steps,l+1)-ridge(i/steps,l))/(.69+.43*l/4)**2;
+        area.push(area[i]+sum);
+      }
+      const local=area.slice(1).map((a,i)=>tempo[floor((a+area[i])/2/area[steps+1]*(steps+.999))]);
+      const pace=local.map((_,i)=>blur(16,k=>local[clamp(i+k,0,steps)]));
+      const low=min(...pace),high=max(...pace);
+      const height=pace.map(v=>(v-low)/(high-low||1));
+      // A handful of contributions says little about pace.
+      const uneven=smooth((1-low/high-.3)/.3)*smooth((total-40)/200);
+      // Peaks on the left have to stay below the headline.
+      const room=i=>portrait?.27:mix(.135,.27,smooth((i/steps-.3)/.18));
+      const scale=min(.27,...height.map((h,i)=>room(i)/max(h,.01)));
+      field=contours.map((row,l)=>row.map((y,i)=>mix(y,plains[l][i],uneven)));
+      relief=height.map(h=>h*scale*uneven);
+    }
+  }
   function ridge(x,l){
     let v=clamp(x)*9.9999,k=floor(v),q=v-k;
-    const a=contours[l],a0=a[max(0,k-1)],a1=a[k],a2=a[k+1],a3=a[min(10,k+2)];
+    const a=field[l],a0=a[max(0,k-1)],a1=a[k],a2=a[k+1],a3=a[min(10,k+2)];
     let y=a1+.5*q*(a2-a0+q*(2*a0-5*a1+4*a2-a3+q*(3*(a1-a2)+a3-a0)));
     if(l<2){
       y+=(l===0?.009:.0018)*(sin(x*49+l)+.6*sin(x*98-8)+.48*cos(x*159+1)+.35*sin(x*287)+.21*sin(x*719));
     }
+    const at=clamp(x)*(steps-.001),i=floor(at);
+    y-=climb[l]*mix(relief[i],relief[i+1],at-i);
     return portrait?.4+.6*y:y;
   }
   // A column through a layer has a small number of evenly spaced type cells.
@@ -1096,7 +1153,7 @@ function makeLandscape(canvas,state,film,mouse={strength:0,over:false},pulses=[]
   function frameClearance(x,y){
     const header=smooth((y/H-.106)/.047);
     const side=portrait?0:smooth((x/W-.34)/.085);
-    return header*max(side,smooth((y/H-(portrait?.365:.50))/.085));
+    return header*max(side,smooth((y/H-(portrait?.365:.445))/(portrait?.085:.05)));
   }
   function meteor(p,x,y,age){
     const width=W*(.15+.27*p.w);
@@ -2066,7 +2123,7 @@ function createShot(output,width,height,shot,video,anonymous){
   const reel={scene:video?scenes[0]:shot.scene,age:0};
   const field=makeLandscape(output,clock,reel);
   field.light(video?0:fixed);
-  field.resize(width,height,1,vertical,height*(vertical?.37:.50));
+  field.resize(width,height,1,vertical,height*(vertical?.37:.46));
   const c=output.getContext('2d');
   const mono='Plex,monospace',sans='Space,"PingFang SC","Microsoft YaHei",sans-serif';
   let palette;
