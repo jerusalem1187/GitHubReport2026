@@ -52,6 +52,8 @@ node generate.mjs
 
 导出在浏览器本地完成，不会自动发布。个人报告可勾选「隐藏 GitHub 用户名」，贡献数字和日期仍然可见。分享前请检查预览。直接打开 `index.html` 导出的作品会标明「示例数据」。
 
-## 字体与图标
+## 许可
 
-页面内嵌 Space Grotesk、IBM Plex Mono 和 Font Awesome Free 的 GitHub 图标。署名与许可说明保留在 `index.html` 文件开头。
+代码以 [MIT 许可证](LICENSE)发布。
+
+页面内嵌的 Space Grotesk、IBM Plex Mono 和 Font Awesome Free 的 GitHub 图标不在其内，沿用各自的许可。署名与许可说明保留在 `index.html` 文件开头。
